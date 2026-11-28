@@ -7,10 +7,11 @@ import {
   MemberParticipationPattern,
   MemberParticipationRetention,
 } from '../../../../../models/engagement/engagementmemberparticipationmodel';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'memberparticipation',
-  imports: [],
+  imports: [DatePipe],
   templateUrl: './memberparticipation.html',
   styleUrl: './memberparticipation.css',
 })
@@ -44,7 +45,6 @@ export class MemberParticipation implements OnChanges {
     this.apiEngagementService.getEngagementMemberParticipation(request).subscribe({
       next: (response) => {
         this.engagementMemberParticipation = response;
-        console.log(this.engagementMemberParticipation);
         this.cdr.detectChanges();
       },
       error: (error) => {
