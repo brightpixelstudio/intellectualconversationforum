@@ -61,6 +61,18 @@
           >Ideas / Bugs</a
         >
       </li>
+      <li class="nav-item" role="presentation">
+        <a
+          class="nav-link"
+          id="site-tab-25"
+          data-bs-toggle="tab"
+          href="#site-tabpanel-25"
+          role="tab"
+          aria-controls="site-tabpanel-25"
+          aria-selected="true"
+          >Site Settings</a
+        >
+      </li>
     </ul>
     <div class="tab-content pt-3" id="tab-content">
       <div class="tab-pane active" id="site-tabpanel-20" role="tabpanel" aria-labelledby="tab-20">
@@ -85,6 +97,11 @@
     <div class="tab-content" id="tab-content">
       <div class="tab-pane" id="site-tabpanel-24" role="tabpanel" aria-labelledby="tab-24">
         <ideas [isAdmin]="true"></ideas>
+      </div>
+    </div>
+    <div class="tab-content" id="tab-content">
+      <div class="tab-pane" id="site-tabpanel-25" role="tabpanel" aria-labelledby="tab-25">
+        <sitesettings></sitesettings>
       </div>
     </div>
   </div>

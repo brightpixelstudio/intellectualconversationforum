@@ -1,0 +1,74 @@
+@if (showUpdate) {
+  <div class="row">
+    <div class="col-12 mb-3">
+      <input
+        [(ngModel)]="key"
+        id="title"
+        type="text"
+        style="width: 50%"
+        maxLength="100"
+        disabled="true"
+      />
+      <input
+        [(ngModel)]="description"
+        id="title"
+        type="text"
+        style="width: 50%"
+        maxLength="500"
+        disabled="true"
+      />
+      <input [(ngModel)]="value" id="title" type="text" style="width: 20%" maxLength="500" />
+      <button
+        type="button"
+        class="btn btn-primary editcommentbtn mt-1 ms-3"
+        [disabled]="key.trim().length == 0"
+        (click)="updateSetting()"
+      >
+        Update Value
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary editcommentbtn mt-1 ms-3"
+        (click)="showUpdate = false"
+      >
+        Cancel Update
+      </button>
+    </div>
+  </div>
+}
+@if (showSuccess == true) {
+  <div class="successmsg">Your setting has been updated.</div>
+}
+@if (showError == true) {
+  <div class="errormsg">{{ errorMsg }}.</div>
+}
+
+<table class="table table-striped table-hover">
+  <thead class="custom-thead">
+    <tr>
+      <th scope="col">Key</th>
+      <th scope="col">Description</th>
+      <th scope="col">Value</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (theStat of siteSettingsList; track theStat.siteSettingId) {
+      <tr>
+        <td>{{ theStat.settingKey }}</td>
+        <td>{{ theStat.description }}</td>
+        <td>{{ theStat.settingValue }}</td>
+        <td>
+          <button
+            type="button"
+            class="btn customBtn"
+            title="Edit announcement"
+            (click)="updateSettingsShow(theStat.settingKey)"
+          >
+            <fa-icon size="xs" title="Edit Value" [icon]="faPencil" />
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
