@@ -5,7 +5,7 @@
         [(ngModel)]="key"
         id="title"
         type="text"
-        style="width: 50%"
+        style="width: 15%"
         maxLength="100"
         disabled="true"
       />
@@ -13,22 +13,30 @@
         [(ngModel)]="description"
         id="title"
         type="text"
-        style="width: 50%"
+        style="width: 32%"
         maxLength="500"
         disabled="true"
+        class="ms-2"
       />
-      <input [(ngModel)]="value" id="title" type="text" style="width: 20%" maxLength="500" />
+      <input
+        [(ngModel)]="value"
+        id="title"
+        type="text"
+        style="width: 12%"
+        maxLength="500"
+        class="ms-2"
+      />
       <button
         type="button"
-        class="btn btn-primary editcommentbtn mt-1 ms-3"
-        [disabled]="key.trim().length == 0"
+        class="btn btn-primary editcommentbtn mt-1 ms-2"
+        [disabled]="value.trim().length == 0"
         (click)="updateSetting()"
       >
         Update Value
       </button>
       <button
         type="button"
-        class="btn btn-primary editcommentbtn mt-1 ms-3"
+        class="btn btn-primary editcommentbtn mt-1 ms-1"
         (click)="showUpdate = false"
       >
         Cancel Update

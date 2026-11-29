@@ -60,7 +60,6 @@ export class SiteSettings {
         this.showUpdate = false;
         this.showSuccess = true;
         this.showError = false;
-        this.response = '';
         this.loadSiteSettings();
         this.cdr.detectChanges();
       },
@@ -75,6 +74,13 @@ export class SiteSettings {
 
   // helpers
   updateSettingsShow(settingKey: string) {
+    // find the record
+    const record = this.siteSettingsList.find((x) => x.settingKey === settingKey);
+
+    this.key = record!.settingKey;
+    this.description = record!.description ?? '';
+    this.value = record!.settingValue;
+
     this.showSuccess = false;
     this.showError = false;
     this.showUpdate = true;

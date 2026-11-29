@@ -13,13 +13,12 @@ export class ApiServiceSiteSetting {
   private apiUrl = environment.apiUrl + '/sitesettings'; // Uses the API URL from environment
 
   getSiteSettings(): Observable<SiteSetting[]> {
-    return this.http.get<SiteSetting[]>(this.apiUrl);
+    return this.http.get<SiteSetting[]>(this.apiUrl + '/getsitesettings');
   }
-
-  submitReportedUpdate(settingkeyIn: string, settingvalueIn: string): Observable<any> {
+  submitReportedUpdate(settingkey: string, settingvalue: string): Observable<any> {
     return this.http.put(`${this.apiUrl}/updateSiteSetting`, {
-      settingkeyIn,
-      settingvalueIn,
+      settingkey,
+      settingvalue,
     });
   }
 }
