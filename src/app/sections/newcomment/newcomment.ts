@@ -106,6 +106,10 @@ export class NewComment implements OnInit {
           } else if (error.status === 409) {
             // Duplicate post
             this.errorMsg = error.error?.message || 'You have already posted this text.';
+          } else if (error.status === 429) {
+            this.errorMsg =
+              `${error.error?.message || 'Please wait before creating another comment.'} ` +
+              `(${error.error?.secondsRemaining ?? 0} seconds remaining.)`;
           } else {
             this.errorMsg =
               error.error?.message || 'An unexpected error occurred. Please try again.';

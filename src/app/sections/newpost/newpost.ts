@@ -190,6 +190,12 @@ export class NewPost implements OnInit {
               error.error?.message || 'Invalid data submitted. Please check your form.';
           } else if (error.status === 409) {
             this.errorMsg = error.error?.message || 'You have already posted this text.';
+          } else if (error.status === 429) {
+            const secondsLeft = error.error?.remainingSeconds ?? 0;
+
+            this.errorMsg =
+              error.error?.message ||
+              `Please wait ${secondsLeft} seconds before creating another post.`;
           } else {
             this.errorMsg =
               error.error?.message || 'An unexpected error occurred. Please try again.';
