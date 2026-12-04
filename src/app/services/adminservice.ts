@@ -28,11 +28,17 @@ export class ApiServiceAdmin {
     });
   }
 
-  submitAccountStatus(userid: number, accountStatusId: number, reason: string): Observable<any> {
+  submitAccountStatus(
+    userid: number,
+    accountStatusId: number,
+    reason: string,
+    suspensionDays: number | null = null,
+  ): Observable<any> {
     return this.http.post(`${this.apiUrl}/updateAccountStatus`, {
       userId: userid,
       accountStatusId: accountStatusId,
       reason: reason,
+      suspensionDays: suspensionDays,
     });
   }
 }

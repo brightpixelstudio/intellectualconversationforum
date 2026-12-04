@@ -18,10 +18,18 @@
       maxlength="400"
       [(ngModel)]="reasonText"
     />
+    @if (accountStatusId == AccountStatus.Suspended) {
+      <select id="daysBanned" class="editcommentbtn ms-2" [(ngModel)]="suspensionDays">
+        <option [value]="1">1 Day</option>
+        <option [value]="3">3 Days</option>
+        <option [value]="7">7 Days</option>
+        <option [value]="14">14 Days</option>
+      </select>
+    }
     <button
       type="button"
       class="btn btn-primary editcommentbtn mt-1 ms-3"
-      [disabled]="reasonText.trim().length < 20"
+      [disabled]="isAccountStatusUpdateDisabled()"
       (click)="updateAccountStatus()"
     >
       Update Account Status

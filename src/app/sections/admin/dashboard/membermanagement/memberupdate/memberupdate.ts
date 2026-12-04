@@ -3,6 +3,7 @@ import { ApiServiceUser } from '../../../../../services/userservice';
 import { ApiServiceAdmin } from '../../../../../services/adminservice';
 import { GetAccountStatuses } from '../../../../../models/member/getaccountstatuses';
 import { GetProfileMember } from '../../../../../models/member/getprofilemember';
+import { AccountStatus } from '../../../../../enums/accountstatus';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -16,11 +17,13 @@ export class MemberUpdate implements OnInit {
   @Input({ required: true }) member!: GetProfileMember;
 
   accountStatuses: GetAccountStatuses[] = [];
-  accountStatusId = 1;
+  accountStatusId = AccountStatus.Active;
   reasonText = '';
+  suspensionDays = 1;
   showSuccess = false;
   showError = false;
   errorMsg = '';
+  AccountStatus = AccountStatus;
 
   constructor(
     private apiServiceUser: ApiServiceUser,
@@ -52,7 +55,12 @@ export class MemberUpdate implements OnInit {
     this.showError = false;
 
     this.apiServiceAdmin
-      .submitAccountStatus(this.member.userid, this.accountStatusId, reason)
+      .submitAccountStatus(
+        this.member.userid,
+        this.accountStatusId,
+        reason,
+        this.accountStatusId === AccountStatus.Suspended ? this.suspensionDays : null,
+      )
       .subscribe({
         next: (data) => {
           this.showSuccess = true;
@@ -68,5 +76,13 @@ export class MemberUpdate implements OnInit {
           }
         },
       });
+  }
+
+  // helpers
+  isAccountStatusUpdateDisabled(): boolean {
+    return (
+      this.reasonText.trim().length < 20 ||
+      (this.accountStatusId === AccountStatus.Suspended && this.suspensionDays <= 0)
+    );
   }
 }

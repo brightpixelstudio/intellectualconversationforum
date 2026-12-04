@@ -97,6 +97,7 @@ export class NewComment implements OnInit {
           this.showSuccess = true;
           this.cdr.detectChanges();
         },
+
         error: (error: HttpErrorResponse) => {
           this.showError = true;
 
@@ -104,12 +105,15 @@ export class NewComment implements OnInit {
             this.errorMsg =
               error.error?.message || 'Invalid data submitted. Please check your form.';
           } else if (error.status === 409) {
-            // Duplicate post
-            this.errorMsg = error.error?.message || 'You have already posted this text.';
+            // Duplicate comment
+            this.errorMsg = error.error?.message || 'You have already posted this comment.';
           } else if (error.status === 429) {
+            // Comment rate limit
+            const secondsRemaining = error.error?.secondsRemaining ?? 0;
+
             this.errorMsg =
-              `${error.error?.message || 'Please wait before creating another comment.'} ` +
-              `(${error.error?.secondsRemaining ?? 0} seconds remaining.)`;
+              error.error?.message ||
+              `Please wait ${secondsRemaining} seconds before creating another comment.`;
           } else {
             this.errorMsg =
               error.error?.message || 'An unexpected error occurred. Please try again.';
