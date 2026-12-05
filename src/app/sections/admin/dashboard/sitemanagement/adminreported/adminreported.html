@@ -5,18 +5,22 @@
     <input id="enddate" type="date" style="width: 20%" [(ngModel)]="endDate" />
     <select id="reportedStatus" class="ms-2" [(ngModel)]="reportedStatusId">
       @for (status of reportedList.getReportedStatuses; track status.reportedstatusid) {
-        <option [value]="status.reportedstatusid">
+        <option [ngValue]="status.reportedstatusid">
           {{ status.statusname }}
         </option>
       }
     </select>
     <button
       type="button"
-      [disabled]="invalidDateRange()"
+      [disabled]="gettingReported || invalidDateRange()"
       class="btn btn-primary editcommentbtn mt-1 ms-3"
       (click)="loadreported()"
     >
-      Get Reported Posts
+      @if (gettingReported) {
+        Getting Posts...
+      } @else {
+        Get Reported Posts
+      }
     </button>
     @if (showError == true) {
       <div class="errormsg">{{ errorMsg }}</div>
@@ -51,7 +55,11 @@
         [disabled]="response.trim().length < 10"
         (click)="updateReported()"
       >
-        Update Reported
+        @if (updatingReported) {
+          Updating...
+        } @else {
+          Update Reported
+        }
       </button>
       <button
         type="button"
@@ -82,10 +90,12 @@
         <th scope="col">Type</th>
         <th scope="col" style="width: 400px">Content</th>
         <th scope="col">Reason</th>
-        <th scope="col">Date Reported</th>
+        <th scope="col">Reported</th>
         <th scope="col">Reponse</th>
-        <th scope="col">Date Responded</th>
-        <th scope="col">Actions</th>
+        <th scope="col">Responded</th>
+        @if (+reportedList.getReportedMember[0].reportedstatusid === reportedStatus.Pending) {
+          <th scope="col">Actions</th>
+        }
       </tr>
     </thead>
     <tbody>
@@ -112,8 +122,8 @@
           <td>{{ theStat.dateadded | date: 'mediumDate' }}</td>
           <td>{{ theStat.response }}</td>
           <td>{{ theStat.dateresponded | date: 'mediumDate' }}</td>
-          <td>
-            @if (theStat.reportedstatusid === ReportedStatus.Pending) {
+          @if (+theStat.reportedstatusid === reportedStatus.Pending) {
+            <td>
               <button
                 type="button"
                 class="btn customBtn"
@@ -122,8 +132,8 @@
               >
                 <fa-icon size="xs" title="Edit Reported" [icon]="faPencil" />
               </button>
-            }
-          </td>
+            </td>
+          }
         </tr>
       }
     </tbody>

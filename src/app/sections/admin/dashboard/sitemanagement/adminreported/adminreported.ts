@@ -22,7 +22,10 @@ export class AdminReported {
   endDate = '';
   showSuccess = false;
   showError = false;
+  gettingReported = false;
+  updatingReported = false;
   errorMsg = '';
+  reportedStatus = ReportedStatus;
   reportedStatusId = ReportedStatus.Pending;
   response = '';
   reportedStatusIdUpdate = ReportedStatus.NoActionNecessary;
@@ -54,14 +57,17 @@ export class AdminReported {
   }
 
   loadreported(): void {
+    this.gettingReported = true;
     this.apiServiceReported
       .getReported(this.reportedStatusId, this.startDate, this.endDate)
       .subscribe({
         next: (data) => {
           this.reportedList = data;
+          this.gettingReported = false;
           this.cdr.detectChanges();
         },
         error: (err) => {
+          this.gettingReported = false;
           this.cdr.detectChanges();
           console.error('One or more requests failed:', err);
         },
@@ -89,8 +95,10 @@ export class AdminReported {
   updateReported() {
     this.showSuccess = false;
     this.showError = false;
+    this.updatingReported = true;
 
     if (!this.response.trim() || this.response.trim().length < 10) {
+      this.updatingReported = false;
       return;
     }
 
@@ -108,6 +116,7 @@ export class AdminReported {
         this.showUpdate = false;
         this.showSuccess = true;
         this.showError = false;
+        this.updatingReported = false;
         this.response = '';
         this.loadreported();
         this.cdr.detectChanges();
@@ -116,6 +125,7 @@ export class AdminReported {
         this.errorMsg = 'There was an error updating the reported post';
         this.showSuccess = false;
         this.showError = true;
+        this.updatingReported = false;
         this.cdr.detectChanges();
       },
     });
