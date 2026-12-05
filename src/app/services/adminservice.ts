@@ -34,6 +34,7 @@ export class ApiServiceAdmin {
     reason: string,
     suspensionDays: number | null = null,
   ): Observable<any> {
+    console.log(suspensionDays);
     return this.http.post(`${this.apiUrl}/updateAccountStatus`, {
       userId: userid,
       accountStatusId: accountStatusId,

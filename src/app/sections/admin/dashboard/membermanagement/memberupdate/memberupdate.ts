@@ -24,6 +24,7 @@ export class MemberUpdate implements OnInit {
   showError = false;
   errorMsg = '';
   AccountStatus = AccountStatus;
+  updating = false;
 
   constructor(
     private apiServiceUser: ApiServiceUser,
@@ -50,6 +51,7 @@ export class MemberUpdate implements OnInit {
 
     if (reason.length < 20) return;
 
+    this.updating = true;
     this.errorMsg = '';
     this.showSuccess = false;
     this.showError = false;
@@ -59,14 +61,16 @@ export class MemberUpdate implements OnInit {
         this.member.userid,
         this.accountStatusId,
         reason,
-        this.accountStatusId === AccountStatus.Suspended ? this.suspensionDays : null,
+        Number(this.accountStatusId) === AccountStatus.Suspended ? this.suspensionDays : null,
       )
       .subscribe({
         next: (data) => {
+          this.updating = false;
           this.showSuccess = true;
           this.cdr.detectChanges();
         },
         error: (error) => {
+          this.updating = false;
           if (error.status === 400) {
             this.errorMsg =
               error.error?.message || 'Invalid data submitted. Please check your form.';
