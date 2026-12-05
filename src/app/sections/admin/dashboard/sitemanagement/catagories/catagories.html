@@ -15,7 +15,11 @@
       [disabled]="catagoryText.trim().length < 3"
       (click)="addCatagory()"
     >
-      Add Catagory
+      @if (addingCatagory) {
+        Adding...
+      } @else {
+        Add Catagory
+      }
     </button>
     <br />
     <small class="text-muted"><i>You must type at least 3 characters</i></small>

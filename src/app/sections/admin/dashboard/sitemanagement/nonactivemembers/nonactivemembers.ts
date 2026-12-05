@@ -17,6 +17,8 @@ export class NonActiveMembers implements OnInit {
   endDate = '';
   getNonActiveMembers: GetNonActiveMembers[] = [];
   showError = false;
+  gettingUsers = false;
+  activatingUser = false;
   errorMsg = '';
 
   constructor(
@@ -28,17 +30,23 @@ export class NonActiveMembers implements OnInit {
   ngOnInit(): void {
     const today = new Date();
     this.endDate = this.formatDate(today);
-    const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+
+    const firstDay = new Date(today.getFullYear(), today.getMonth() - 2, 1);
     this.startDate = this.formatDate(firstDay);
+
+    this.loadNonActiveMembers();
   }
 
   loadNonActiveMembers() {
+    this.gettingUsers = true;
     this.apiService.getNonActiveMembers(this.startDate, this.endDate).subscribe({
       next: (data) => {
         this.getNonActiveMembers = [...data];
+        this.gettingUsers = false;
         this.cdr.detectChanges();
       },
       error: (err) => {
+        this.gettingUsers = false;
         this.cdr.detectChanges();
         console.error('One or more requests failed:', err);
       },
@@ -52,14 +60,18 @@ export class NonActiveMembers implements OnInit {
 
     this.errorMsg = '';
     this.showError = false;
+    this.activatingUser = true;
 
     this.apiService
       .submitAccountStatus(userid, AccountStatus.Active, 'User was made Active again.')
       .subscribe({
         next: (data) => {
           this.loadNonActiveMembers();
+          this.activatingUser = false;
         },
-        error: (error) => {},
+        error: (error) => {
+          this.activatingUser = false;
+        },
       });
   }
 

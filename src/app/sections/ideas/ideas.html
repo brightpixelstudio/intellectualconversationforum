@@ -1,11 +1,14 @@
 <div class="content-container col-12 pb-4">
-  <div class="row pt-4">
+  <div class="row" [class.pt-4]="!isAdmin">
     @if (!isAdmin) {
       <div class="col-1"></div>
     }
     <div class="col-10">
-      <h3 class="pb-3">View and Submit Ideas / Bugs / Improvements</h3>
-      <p>View and Submit a new request below</p>
+      @if (!isAdmin) {
+        <h3 class="pb-3">View and Submit Ideas / Bugs / Improvements</h3>
+        <p>View and Submit a new request below</p>
+      }
+
       <input id="startdate" type="date" style="width: 15%" [(ngModel)]="startDate" />
       to
       <input id="enddate" type="date" style="width: 15%" [(ngModel)]="endDate" />
@@ -167,7 +170,7 @@
     @if (!isAdmin) {
       <div class="col-1"></div>
     }
-    <div class="col-10">
+    <div [class.col-10]="!isAdmin">
       @if (!getIdeas.getIdeas.length) {
         <i>There are no new ideas based on your date range and selections</i><br /><br />
       } @else {

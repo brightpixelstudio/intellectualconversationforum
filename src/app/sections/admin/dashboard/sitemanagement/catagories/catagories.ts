@@ -16,6 +16,7 @@ export class Catagories implements OnInit {
   getCatagories: GetCatagoryList[] = [];
   showSuccess = false;
   showError = false;
+  addingCatagory = false;
   errorMsg = '';
 
   constructor(
@@ -43,6 +44,7 @@ export class Catagories implements OnInit {
   addCatagory() {
     this.showSuccess = false;
     this.showError = false;
+    this.addingCatagory = true;
 
     if (!this.catagoryText.trim() || this.catagoryText.trim().length < 3) {
       return;
@@ -50,6 +52,7 @@ export class Catagories implements OnInit {
 
     if (this.checkDuplicateCategory()) {
       this.showError = true;
+      this.addingCatagory = false;
       this.errorMsg = 'This catagory is already in the list.';
       this.cdr.detectChanges();
       return;
@@ -58,12 +61,14 @@ export class Catagories implements OnInit {
     this.apiService.submitAddCatagory(this.catagoryText).subscribe({
       next: (data) => {
         this.showSuccess = true;
+        this.addingCatagory = false;
         this.loadcatagories();
         this.cdr.detectChanges();
       },
       error: (err) => {
         this.showSuccess = false;
         this.showError = true;
+        this.addingCatagory = false;
         this.cdr.detectChanges();
         this.errorMsg = err;
       },

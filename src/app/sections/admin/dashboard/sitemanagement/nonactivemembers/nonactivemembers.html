@@ -10,7 +10,11 @@
       class="btn btn-primary editcommentbtn mt-1 ms-3"
       (click)="loadNonActiveMembers()"
     >
-      Get Non-Active Users
+      @if (gettingUsers) {
+        Getting Users...
+      } @else {
+        Get Non-Active Users
+      }
     </button>
     @if (showError == true) {
       <div class="errormsg">{{ errorMsg }}</div>
@@ -53,7 +57,11 @@
               class="btn btn-primary editcommentbtn mt-1 ms-3"
               (click)="makeActive(theRecord.userid)"
             >
-              Make Active
+              @if (activatingUser) {
+                Activating...
+              } @else {
+                Make Active
+              }
             </button>
           </td>
         </tr>
