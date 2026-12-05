@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ApiServiceAnnouncment } from '../../../../../services/announcmentservice';
+import { GlobalService } from '../../../../../services/globalservice';
 import { getannouncements } from '../../../../../models/announcement/getannouncments';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -13,6 +14,8 @@ import { faPencil, faHourglassEnd } from '@fortawesome/free-solid-svg-icons';
   styleUrl: './announcements.css',
 })
 export class Announcements {
+  startDate = '';
+  endDate = '';
   announcementid = 0;
   title = '';
   announcement = '';
@@ -22,6 +25,11 @@ export class Announcements {
   showError = false;
   errorMsg = '';
   successMsg = '';
+  showNew = false;
+  showUpdate = false;
+  gettingAnnouncements = false;
+  insertingAnnouncement = false;
+  updatingAnnouncement = false;
   faPencil = faPencil;
   faHourglassEnd = faHourglassEnd;
   btText = 'Add Announcement';
@@ -30,6 +38,7 @@ export class Announcements {
   constructor(
     private apiServiceAnnouncment: ApiServiceAnnouncment,
     private cdr: ChangeDetectorRef,
+    private apiGlobalService: GlobalService,
   ) {}
 
   ngOnInit(): void {
@@ -38,12 +47,19 @@ export class Announcements {
     date.setDate(date.getDate() + 2);
     this.dateexpire = date.toISOString().split('T')[0];
 
+    // Set default dates
+    const today = new Date();
+    this.endDate = this.formatDate(today);
+
+    const firstDay = new Date(today.getFullYear(), today.getMonth() - 3, 1);
+    this.startDate = this.formatDate(firstDay);
+
     // load announcement
     this.loadannouncements();
   }
 
   private loadannouncements(): void {
-    this.apiServiceAnnouncment.getAnnouncements().subscribe({
+    this.apiServiceAnnouncment.getAnnouncements(this.startDate, this.endDate).subscribe({
       next: (data) => {
         this.announcementList = data;
         this.cdr.detectChanges();
@@ -171,5 +187,16 @@ export class Announcements {
 
     this.editMode = false;
     this.btText = 'Add Announcement';
+  }
+
+  // helpers
+  formatDate(date: Date): string {
+    return this.apiGlobalService.formatDate(date);
+  }
+
+  invalidDateRange(): boolean {
+    this.errorMsg = 'Invalid date range';
+    this.showError = this.apiGlobalService.invalidDateRange(this.startDate, this.endDate);
+    return this.showError;
   }
 }

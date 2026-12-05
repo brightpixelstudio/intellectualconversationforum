@@ -1,5 +1,29 @@
 <div class="row">
   <div class="col-12 mb-3">
+    <input id="startdate" type="date" style="width: 15%" [(ngModel)]="startDate" />
+    to
+    <input id="enddate" type="date" style="width: 15%" [(ngModel)]="endDate" />
+    <button
+      type="button"
+      class="btn btn-primary editcommentbtn mt-1 ms-3"
+      (click)="loadannouncements()"
+    >
+      @if (gettingAnnouncements) {
+        Getting Announcements...
+      } @else {
+        View Announcements
+      }
+    </button>
+    <button
+      type="button"
+      class="btn btn-success editcommentbtn mt-1 ms-3"
+      (click)="showNew = true; showUpdate = false; showSuccess = false; showError = false"
+    >
+      New Announcment
+    </button>
+
+    <!--
+    ADD OR EDIT ANNOUNCEMENT
     <input
       [(ngModel)]="title"
       id="title"
@@ -34,6 +58,7 @@
     }
     <br />
     <small class="text-muted"><i>You must type at least 10 characters in each field.</i></small>
+    -->
     @if (showSuccess == true) {
       <div class="successmsg">{{ successMsg }}</div>
     }

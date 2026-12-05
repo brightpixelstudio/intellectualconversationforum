@@ -12,8 +12,10 @@ export class ApiServiceAnnouncment {
   private http = inject(HttpClient);
   private apiUrl = environment.apiUrl + '/announcement'; // Uses the API URL from environment
 
-  getAnnouncements(): Observable<getannouncements[]> {
-    return this.http.get<getannouncements[]>(this.apiUrl + '/getAnnouncements');
+  getAnnouncements(startDate: string, endDate: string): Observable<getannouncements[]> {
+    return this.http.get<getannouncements[]>(this.apiUrl + '/getAnnouncements', {
+      params: { startDate, endDate },
+    });
   }
 
   expireAnnouncement(announcementid: number): Observable<any> {
