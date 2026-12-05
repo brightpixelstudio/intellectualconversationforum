@@ -72,7 +72,11 @@
                 class="updatebtn btn btn-primary mt-2 mb-2 editcommentbtn"
                 (click)="saveSettings()"
               >
-                Update Settings
+                @if (updating) {
+                  Updating...
+                } @else {
+                  Update Settings
+                }
               </button>
               @if (showSuccess == true) {
                 <div class="successmsg">Your settings were updated.</div>
@@ -167,7 +171,11 @@
                           class="btn btn-success mt-2 mb-4"
                           (click)="saveCategories()"
                         >
-                          Save Categories
+                          @if (savingCategories) {
+                            Saving...
+                          } @else {
+                            Save Categories
+                          }
                         </button>
                         @if (showSuccessCatagories == true) {
                           <div class="successmsg">Your categories were updated.</div>
@@ -263,7 +271,11 @@
                           class="btn btn-success mt-2 mb-4 ms-2"
                           (click)="saveUsers()"
                         >
-                          Save Users
+                          @if (savingUsers) {
+                            Saving...
+                          } @else {
+                            Save Users
+                          }
                         </button>
                         @if (showSuccessUser == true) {
                           <div class="successmsg">Your users were updated.</div>

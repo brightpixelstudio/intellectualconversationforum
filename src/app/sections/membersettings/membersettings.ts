@@ -21,6 +21,9 @@ export class MemberSettings implements OnInit {
   userSearch: string = '';
   showSuccess = false;
   showError = false;
+  updating = false;
+  savingUsers = false;
+  savingCategories = false;
   showSuccessCatagories = false;
   showErrorCatagories = false;
   showSuccessUser = false;
@@ -104,6 +107,7 @@ export class MemberSettings implements OnInit {
     // Turn off success and error messages
     this.showSuccessUser = false;
     this.showErrorUser = false;
+    this.savingUsers = true;
 
     // Send in the user list
     const users = this.userSettingsUser.map((user) => ({
@@ -127,18 +131,21 @@ export class MemberSettings implements OnInit {
 
             this.showSuccessUser = true;
             this.showErrorUser = false;
+            this.savingUsers = false;
 
             this.cdr.detectChanges();
           },
           error: (error) => {
             console.error('Unable to refresh user cache:', error);
             this.showErrorUser = true;
+            this.savingUsers = false;
             this.cdr.detectChanges();
           },
         });
       },
       error: (error: HttpErrorResponse) => {
         this.showErrorUser = true;
+        this.savingUsers = false;
 
         if (error.status === 400) {
           this.errorMsg = error.error?.message || 'Invalid data submitted. Please check your form.';
@@ -155,6 +162,7 @@ export class MemberSettings implements OnInit {
     // Turn off success and error messages
     this.showSuccessCatagories = false;
     this.showErrorCatagories = false;
+    this.savingCategories = true;
 
     // Send in the category list
     const categories = this.userSettingsCatagories.map((category) => ({
@@ -176,6 +184,7 @@ export class MemberSettings implements OnInit {
             // Update component data from cache
             this.userSettingsCatagories = this.apiServiceUserSettings.userSettingsCatagories();
 
+            this.savingCategories = false;
             this.showSuccessCatagories = true;
             this.showErrorCatagories = false;
 
@@ -183,6 +192,7 @@ export class MemberSettings implements OnInit {
           },
           error: (error) => {
             console.error('Unable to refresh category cache:', error);
+            this.savingCategories = false;
             this.showErrorCatagories = true;
             this.cdr.detectChanges();
           },
@@ -190,6 +200,7 @@ export class MemberSettings implements OnInit {
       },
       error: (error: HttpErrorResponse) => {
         this.showErrorCatagories = true;
+        this.savingCategories = false;
 
         if (error.status === 400) {
           this.errorMsg = error.error?.message || 'Invalid data submitted. Please check your form.';
@@ -205,6 +216,7 @@ export class MemberSettings implements OnInit {
   saveSettings(): void {
     this.showSuccess = false;
     this.showError = false;
+    this.updating = true;
 
     this.apiServiceUserSettings
       .saveUserSettings(
@@ -219,12 +231,14 @@ export class MemberSettings implements OnInit {
           // Reload main settings cache
           this.apiServiceUserSettings.getUserSettingsMainCached(this.userguidloggedin).subscribe({
             next: (data) => {
+              this.updating = false;
               this.getUserSettings = data;
               this.showSuccess = true;
               this.cdr.detectChanges();
             },
             error: (error) => {
               console.error('Unable to refresh settings cache:', error);
+              this.updating = false;
               this.showError = true;
               this.cdr.detectChanges();
             },
@@ -232,6 +246,7 @@ export class MemberSettings implements OnInit {
         },
         error: (error: HttpErrorResponse) => {
           this.showError = true;
+          this.updating = false;
 
           if (error.status === 400) {
             this.errorMsg =

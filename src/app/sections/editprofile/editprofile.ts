@@ -28,6 +28,7 @@ export class EditProfile implements OnInit {
   showSuccess = false;
   showError = false;
   errorMsg = '';
+  updating = false;
 
   // image
   profileImage: File | null = null;
@@ -156,6 +157,7 @@ export class EditProfile implements OnInit {
     }
 
     // Validate the zipcode
+    this.updating = true;
     this.apiServiceUtility
       .getVerifyZipcode(this.updateProfileForm.get('zipcode')?.value)
       .subscribe({
@@ -179,10 +181,12 @@ export class EditProfile implements OnInit {
             // Pass the raw form values to your service
             this.apiService.submitUpdateProfileForm(this.userguid, formData).subscribe({
               next: (response) => {
+                this.updating = false;
                 this.showSuccess = true;
                 this.cdr.detectChanges();
               },
               error: (error: HttpErrorResponse) => {
+                this.updating = false;
                 this.showSuccess = false;
                 this.showError = true;
                 if (error.status === 400) {

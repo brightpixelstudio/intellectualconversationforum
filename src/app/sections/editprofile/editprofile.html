@@ -161,7 +161,11 @@
                 [disabled]="updateProfileForm.invalid"
                 class="btn btn-primary mt-4"
               >
-                Update Profile!
+                @if (updating) {
+                  Updating...
+                } @else {
+                  Update Profile
+                }
               </button>
 
               <a class="btn actionbtn editBtn" title="Return to members" [attr.href]="'/members'">
