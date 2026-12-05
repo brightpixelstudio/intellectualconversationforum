@@ -8,4 +8,5 @@ export interface GetNonActiveMembers {
   changedbyuserid: number;
   reason: string;
   changedbyname: string;
+  suspendeduntildate: Date;
 }

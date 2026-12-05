@@ -5,6 +5,7 @@
       <th scope="col">Reason</th>
       <th scope="col">Date Changed</th>
       <th scope="col">Changed By</th>
+      <th scope="col">Date Expiration</th>
     </tr>
   </thead>
   <tbody>
@@ -18,6 +19,7 @@
           {{ theStat.datechanged | date: 'mediumDate' }}
         </td>
         <td>{{ theStat.changedbyname }}</td>
+        <td>{{ theStat.suspendeduntildate | date: 'mediumDate' }}</td>
       </tr>
     }
   </tbody>

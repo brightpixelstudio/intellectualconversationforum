@@ -32,6 +32,7 @@
         <th scope="col">Reason</th>
         <th scope="col">Changed By</th>
         <th scope="col">Date Changed</th>
+        <th scope="col">Date Expiration</th>
         <th scope="col">Make Active</th>
       </tr>
     </thead>
@@ -51,6 +52,7 @@
             {{ theRecord.changedbyname }}
           </td>
           <td>{{ theRecord.datechanged | date: 'mediumDate' }}</td>
+          <td>{{ theRecord.suspendeduntildate | date: 'mediumDate' }}</td>
           <td>
             <button
               type="button"
