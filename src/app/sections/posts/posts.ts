@@ -11,6 +11,7 @@ import { getusersettingscatagories } from '../../models/membersettings/getuserse
 import { getusersettingsuser } from '../../models/membersettings/getusersettingsuser';
 import { getannouncements } from '../../models/announcement/getannouncments';
 import { PostComponent } from './post/post/post';
+import { GlobalService } from '../../services/globalservice';
 import { UserType } from './../../enums/usertype';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faBullhorn } from '@fortawesome/free-solid-svg-icons';
@@ -48,6 +49,7 @@ export class Posts implements OnInit {
     private apiServiceUserSettings: ApiServiceUserSettings,
     private apiServiceUtilities: ApiServiceUtility,
     private apiServicePost: ApiServicePost,
+    private apiGlobalService: GlobalService,
     private apiServiceAnnouncment: ApiServiceAnnouncment,
 
     public authService: AuthService,
@@ -58,6 +60,10 @@ export class Posts implements OnInit {
     this.userguidloggedin = this.authService.getUserGuid() ?? '';
     this.usertypeidloggedin = this.authService.getUserTypeId();
 
+    const today = new Date();
+    const threeMonthsAgo = new Date();
+    threeMonthsAgo.setMonth(today.getMonth() - 3);
+
     forkJoin({
       users: this.apiServiceUser.getUserList(),
       catagories: this.apiServiceUtilities.getCatagoryList(),
@@ -65,7 +71,11 @@ export class Posts implements OnInit {
       userSettingsMyFeed: this.apiServiceUserSettings.getUserSettingsMyFeedCached(
         this.userguidloggedin,
       ),
-      announcements: this.apiServiceAnnouncment.getAnnouncements(),
+      announcements: this.apiServiceAnnouncment.getAnnouncements(
+        this.formatDate(threeMonthsAgo),
+        this.formatDate(today),
+        true,
+      ),
     }).subscribe({
       next: (data) => {
         this.userList = data.users;
@@ -207,8 +217,12 @@ export class Posts implements OnInit {
     this.searchString = value;
   }
 
-  // **************************
+  // helpers
+  formatDate(date: Date): string {
+    return this.apiGlobalService.formatDate(date);
+  }
 
+  // **************************
   // comes from child delte post event
   onPostDeleted(postguid: string): void {
     this.postsList = this.postsList.filter((post) => post.postguid !== postguid);

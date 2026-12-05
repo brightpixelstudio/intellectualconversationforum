@@ -22,43 +22,58 @@
       New Announcment
     </button>
 
-    <!--
-    ADD OR EDIT ANNOUNCEMENT
-    <input
-      [(ngModel)]="title"
-      id="title"
-      type="text"
-      style="width: 20%"
-      maxLength="200"
-      placeholder="Announcement Title"
-    />
-    <input
-      id="announcement"
-      [(ngModel)]="announcement"
-      type="text"
-      class="ms-3"
-      style="width: 35%"
-      maxLength="2000"
-      placeholder="Announcement"
-    />
-    <input id="dateexpired" [(ngModel)]="dateexpire" type="date" class="ms-3" style="width: 15%" />
+    @if (showNew || showUpdate) {
+      <div class="row pt-2">
+        <div class="col-10">
+          <input
+            [(ngModel)]="title"
+            id="title"
+            type="text"
+            style="width: 20%"
+            maxLength="200"
+            placeholder="Announcement Title"
+          />
+          <input
+            id="announcement"
+            [(ngModel)]="announcement"
+            type="text"
+            class="ms-3"
+            style="width: 35%"
+            maxLength="2000"
+            placeholder="Announcement"
+          />
+          <input
+            id="dateexpired"
+            [(ngModel)]="dateexpire"
+            type="date"
+            class="ms-3"
+            style="width: 15%"
+          />
 
-    <button
-      type="button"
-      class="btn btn-primary editcommentbtn mt-1 ms-3"
-      [disabled]="title.trim().length < 10 || announcement.trim().length < 10"
-      (click)="addUpdateAnnouncement()"
-    >
-      {{ btText }}
-    </button>
-    @if (editMode) {
-      <button type="button" class="btn btn-primary editcommentbtn mt-1 ms-3" (click)="cancelEdit()">
-        Cancel Update
-      </button>
+          <button
+            type="button"
+            class="btn btn-primary editcommentbtn mt-1 ms-3"
+            [disabled]="title.trim().length < 10 || announcement.trim().length < 10"
+            (click)="addUpdateAnnouncement()"
+          >
+            {{ btText }}
+          </button>
+          @if (editMode) {
+            <button
+              type="button"
+              class="btn btn-dark editcommentbtn mt-1 ms-3"
+              (click)="cancelEdit()"
+            >
+              Cancel
+            </button>
+          }
+          <br />
+          <small class="text-muted"
+            ><i>You must type at least 10 characters in each field.</i></small
+          >
+        </div>
+      </div>
     }
-    <br />
-    <small class="text-muted"><i>You must type at least 10 characters in each field.</i></small>
-    -->
     @if (showSuccess == true) {
       <div class="successmsg">{{ successMsg }}</div>
     }

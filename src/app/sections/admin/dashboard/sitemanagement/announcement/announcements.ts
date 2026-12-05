@@ -49,6 +49,7 @@ export class Announcements {
 
     // Set default dates
     const today = new Date();
+    today.setDate(today.getDate() + 1);
     this.endDate = this.formatDate(today);
 
     const firstDay = new Date(today.getFullYear(), today.getMonth() - 3, 1);
@@ -59,12 +60,16 @@ export class Announcements {
   }
 
   loadannouncements(): void {
-    this.apiServiceAnnouncment.getAnnouncements(this.startDate, this.endDate).subscribe({
+    this.cancelEdit();
+    this.gettingAnnouncements = true;
+    this.apiServiceAnnouncment.getAnnouncements(this.startDate, this.endDate, false).subscribe({
       next: (data) => {
+        this.gettingAnnouncements = false;
         this.announcementList = data;
         this.cdr.detectChanges();
       },
       error: (err) => {
+        this.gettingAnnouncements = false;
         this.cdr.detectChanges();
         console.error('One or more requests failed:', err);
       },
@@ -129,25 +134,23 @@ export class Announcements {
           new Date(this.dateexpire),
         );
 
+    this.btText = this.editMode ? 'Updating Announcement...' : 'Adding Announcement...';
+
     apiCall.subscribe({
       next: (data) => {
-        if (this.editMode) {
-          this.successMsg = 'This Announcement was updated';
-        } else {
-          this.successMsg = 'This Announcement was added';
-          this.cancelEdit();
-        }
+        this.successMsg = this.editMode
+          ? 'This Announcement was updated'
+          : 'This Announcement was added';
+        this.cancelEdit();
         this.showSuccess = true;
         this.showError = false;
         this.loadannouncements();
         this.cdr.detectChanges();
       },
       error: (err) => {
-        if (this.editMode) {
-          this.errorMsg = 'There was an error updating the Announcement record';
-        } else {
-          this.errorMsg = 'There was an error inserting the Announcement record';
-        }
+        this.errorMsg = this.editMode
+          ? 'There was an error updating the Announcement record'
+          : 'There was an error inserting the Announcement record';
         this.showSuccess = false;
         this.showError = true;
         this.cdr.detectChanges();
@@ -170,11 +173,14 @@ export class Announcements {
     // change button text
     this.editMode = true;
     this.btText = 'Update Announcement';
+    this.showUpdate = true;
   }
 
   cancelEdit() {
     this.showSuccess = false;
     this.showError = false;
+    this.showUpdate = false;
+    this.showNew = false;
 
     // clear the fields
     this.announcementid = 0;
