@@ -11,14 +11,20 @@ import { LoginResponse } from '../models/login/loginresponse';
 })
 export class AuthService {
   private readonly apiUrl = `${environment.apiUrl}/Auth`;
+
   private readonly tokenStorageKey = 'accessToken';
   private readonly userGuidStorageKey = 'userGuid';
+  private readonly usernameStorageKey = 'username';
+  private readonly expiresAtStorageKey = 'expiresAt';
+
   private userGuid: string | null = localStorage.getItem(this.userGuidStorageKey);
+  private username: string | null = localStorage.getItem(this.usernameStorageKey);
+  private expiresAt: string | null = localStorage.getItem(this.expiresAtStorageKey);
+
   private userTypeId: number | null = null;
   private userId: number | null = null;
 
-  //  private accessToken: string | null = localStorage.getItem(this.tokenStorageKey);
-  private accessToken: string | null = localStorage.getItem('accessToken');
+  private accessToken: string | null = localStorage.getItem(this.tokenStorageKey);
 
   constructor(
     private http: HttpClient,
@@ -30,20 +36,31 @@ export class AuthService {
       tap((response) => {
         this.accessToken = response.token;
         this.userGuid = response.userGuid;
-        localStorage.setItem(this.tokenStorageKey, response.token);
+        this.username = response.username;
+        this.expiresAt = response.expiresAt;
         this.userTypeId = response.usertypeid;
-        localStorage.setItem('userTypeIdStorageKey', response.usertypeid.toString());
         this.userId = response.userid;
+
+        localStorage.setItem(this.tokenStorageKey, response.token);
+        localStorage.setItem(this.userGuidStorageKey, response.userGuid);
+        localStorage.setItem(this.usernameStorageKey, response.username);
+        localStorage.setItem(this.expiresAtStorageKey, response.expiresAt);
+        localStorage.setItem('userTypeIdStorageKey', response.usertypeid.toString());
         localStorage.setItem('userIdStorageKey', response.userid.toString());
-        if (this.userGuid) {
-          localStorage.setItem(this.userGuidStorageKey, this.userGuid);
-        }
       }),
     );
   }
 
   getUserGuid(): string | null {
     return this.userGuid;
+  }
+
+  getUsername(): string | null {
+    return this.username;
+  }
+
+  getExpiresAt(): string | null {
+    return this.expiresAt;
   }
 
   getAccessToken(): string | null {
@@ -87,9 +104,7 @@ export class AuthService {
         return false;
       }
 
-      const decodedPayload = JSON.parse(
-        atob(this.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')),
-      );
+      const decodedPayload = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
 
       // JWT expiration is expressed in seconds.
       const expiration = decodedPayload.exp;
@@ -109,26 +124,21 @@ export class AuthService {
   private clearToken(): void {
     this.accessToken = null;
     this.userGuid = null;
+    this.username = null;
+    this.expiresAt = null;
     this.userTypeId = null;
     this.userId = null;
 
     localStorage.removeItem(this.tokenStorageKey);
     localStorage.removeItem(this.userGuidStorageKey);
+    localStorage.removeItem(this.usernameStorageKey);
+    localStorage.removeItem(this.expiresAtStorageKey);
     localStorage.removeItem('userTypeIdStorageKey');
     localStorage.removeItem('userIdStorageKey');
   }
 
   logout(): void {
-    this.accessToken = null;
-    this.userGuid = null;
-    this.userTypeId = null;
-    this.userId = null;
-
-    localStorage.removeItem(this.tokenStorageKey);
-    localStorage.removeItem(this.userGuidStorageKey);
-    localStorage.removeItem('userTypeIdStorageKey');
-    localStorage.removeItem('userIdStorageKey');
-
+    this.clearToken();
     this.router.navigateByUrl('/', { replaceUrl: true });
   }
 }
