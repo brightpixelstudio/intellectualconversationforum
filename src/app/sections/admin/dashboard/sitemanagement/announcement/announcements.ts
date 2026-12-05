@@ -58,7 +58,7 @@ export class Announcements {
     this.loadannouncements();
   }
 
-  private loadannouncements(): void {
+  loadannouncements(): void {
     this.apiServiceAnnouncment.getAnnouncements(this.startDate, this.endDate).subscribe({
       next: (data) => {
         this.announcementList = data;
