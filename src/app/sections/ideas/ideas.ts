@@ -41,6 +41,9 @@ export class Ideas {
   showSuccess = false;
   showError = false;
   showNew = false;
+  gettingIdeas = false;
+  insertingIdea = false;
+  updatingIdea = false;
   showUpdate = false;
   errorMsg = '';
   successMsg = '';
@@ -72,16 +75,19 @@ export class Ideas {
     const today = new Date();
     today.setDate(today.getDate() + 2);
     this.endDate = this.formatDate(today);
+    this.gettingIdeas = true;
 
     this.apiServiceIdeas
       .getIdeas(this.ideastatusid, this.ideatypeid, this.startDate, this.endDate)
       .subscribe({
         next: (data) => {
+          this.gettingIdeas = false;
           this.getIdeas = data;
           this.cdr.detectChanges();
         },
         error: (err) => {
           console.error('Unable to load ideas:', err);
+          this.gettingIdeas = false;
         },
       });
   }
@@ -89,6 +95,8 @@ export class Ideas {
   insertIdea() {
     this.showSuccess = false;
     this.showError = false;
+    this.insertingIdea = true;
+
     this.apiServiceIdeas
       .insertIdea(this.loggedInUserGuid, this.ideatypenewid, this.title, this.description)
       .subscribe({
@@ -97,10 +105,13 @@ export class Ideas {
           this.title = '';
           this.description = '';
           this.showSuccess = true;
+          this.insertingIdea = false;
           this.successMsg = 'Your idea has been successfully submitted.';
+
           this.loadIdeas();
         },
         error: (error) => {
+          this.insertingIdea = false;
           this.showSuccess = true;
           this.showError = true;
           this.errorMsg = 'Error submitting idea';
@@ -111,6 +122,7 @@ export class Ideas {
   updateIdea(): void {
     this.showSuccess = false;
     this.showError = false;
+    this.updatingIdea = true;
 
     const model: FormIdeaUpdate = {
       responseUserGuid: this.loggedInUserGuid,
@@ -125,11 +137,14 @@ export class Ideas {
           this.response = '';
           this.showSuccess = true;
           this.successMsg = 'The idea has been successfully updated.';
+          this.updatingIdea = false;
+
           this.loadIdeas();
         }
       },
       error: (err) => {
         this.showError = true;
+        this.updatingIdea = false;
         this.errorMsg = 'Error updating idea';
       },
     });

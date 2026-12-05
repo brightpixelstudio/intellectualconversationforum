@@ -28,7 +28,11 @@
         }
       </select>
       <button type="button" class="btn btn-primary editcommentbtn mt-1 ms-3" (click)="loadIdeas()">
-        View Submitted Requests
+        @if (gettingIdeas) {
+          Getting Requests...
+        } @else {
+          View Submitted Requests
+        }
       </button>
       <button
         type="button"
@@ -76,7 +80,11 @@
           [disabled]="title.trim().length < 10 || description.trim().length < 10"
           (click)="insertIdea()"
         >
-          Submit
+          @if (insertingIdea) {
+            Submitting Request...
+          } @else {
+            Submit Request
+          }
         </button>
         <button
           type="button"
@@ -129,7 +137,11 @@
           [disabled]="response.trim().length < 10"
           (click)="updateIdea()"
         >
-          Submit
+          @if (updatingIdea) {
+            Updating Request...
+          } @else {
+            Update Request
+          }
         </button>
         <button
           type="button"
