@@ -79,13 +79,22 @@ export class Login implements OnInit {
           // Return to the requested page, including its query string.
           this.navigateToReturnUrl();
         },
+
         error: (error: HttpErrorResponse) => {
           this.showSuccess = false;
           this.showError = true;
           this.isSubmitting = false;
 
-          if (error.status === 401) {
-            this.errorMsg = 'Invalid username/email or password.';
+          const errorCode = error.error?.code;
+
+          if (errorCode === 'ACCOUNT_SUSPENDED') {
+            this.errorMsg = error.error.message;
+          } else if (errorCode === 'ACCOUNT_BANNED') {
+            this.errorMsg = error.error.message;
+          } else if (error.status === 401) {
+            this.errorMsg = error.error?.message ?? 'Invalid username/email or password.';
+          } else if (error.status === 400) {
+            this.errorMsg = error.error?.message ?? 'Please check your login information.';
           } else if (error.status === 0) {
             this.errorMsg = 'Unable to connect to the server. Please try again.';
           } else {
