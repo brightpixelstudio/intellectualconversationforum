@@ -15,6 +15,7 @@ export class SiteSettings {
   showSuccess = false;
   showError = false;
   showUpdate = false;
+  updatingValue = false;
   errorMsg = '';
   response = '';
   settingKey = '';
@@ -50,6 +51,7 @@ export class SiteSettings {
   updateSetting() {
     this.showSuccess = false;
     this.showError = false;
+    this.updatingValue = true;
 
     // create the call
     const apiCall = this.apiServiceSiteSetting.submitReportedUpdate(this.settingKey, this.value);
@@ -60,6 +62,8 @@ export class SiteSettings {
         this.showUpdate = false;
         this.showSuccess = true;
         this.showError = false;
+        this.updatingValue = false;
+
         this.loadSiteSettings();
         this.cdr.detectChanges();
       },
@@ -67,6 +71,8 @@ export class SiteSettings {
         this.errorMsg = 'There was an error updating the settings';
         this.showSuccess = false;
         this.showError = true;
+        this.updatingValue = false;
+
         this.cdr.detectChanges();
       },
     });
@@ -84,6 +90,8 @@ export class SiteSettings {
     this.showSuccess = false;
     this.showError = false;
     this.showUpdate = true;
+    this.updatingValue = false;
+
     this.settingKey = settingKey;
     this.cdr.detectChanges();
   }

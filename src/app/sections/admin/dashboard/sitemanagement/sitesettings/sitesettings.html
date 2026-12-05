@@ -32,7 +32,11 @@
         [disabled]="value.trim().length == 0"
         (click)="updateSetting()"
       >
-        Update Value
+        @if (updatingValue) {
+          Updating...
+        } @else {
+          Update Value
+        }
       </button>
       <button
         type="button"
