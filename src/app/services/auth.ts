@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Router } from '@angular/router';
-import { Observable, tap } from 'rxjs';
+import { Observable, tap, BehaviorSubject } from 'rxjs';
 import { LoginRequest } from '../models/login/loginrequest';
 import { LoginResponse } from '../models/login/loginresponse';
 
@@ -29,7 +29,15 @@ export class AuthService {
   constructor(
     private http: HttpClient,
     private router: Router,
-  ) {}
+  ) {
+    this.isLoggedInSubject.next(this.isLoggedIn());
+  }
+
+  private isLoggedInSubject = new BehaviorSubject<boolean>(
+    !!localStorage.getItem(this.tokenStorageKey),
+  );
+
+  isLoggedIn$ = this.isLoggedInSubject.asObservable();
 
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`, request).pipe(
@@ -47,6 +55,8 @@ export class AuthService {
         localStorage.setItem(this.expiresAtStorageKey, response.expiresAt);
         localStorage.setItem('userTypeIdStorageKey', response.usertypeid.toString());
         localStorage.setItem('userIdStorageKey', response.userid.toString());
+
+        this.isLoggedInSubject.next(true);
       }),
     );
   }
@@ -135,6 +145,8 @@ export class AuthService {
     localStorage.removeItem(this.expiresAtStorageKey);
     localStorage.removeItem('userTypeIdStorageKey');
     localStorage.removeItem('userIdStorageKey');
+
+    this.isLoggedInSubject.next(false);
   }
 
   logout(): void {
