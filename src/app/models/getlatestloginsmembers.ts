@@ -7,6 +7,7 @@ export interface GetLatestLoginsMembers {
   zipcode: number;
   city: string;
   state: string;
+  distanceinmiles: number | null;
   usertypeid: number;
   type: string;
   accountstatusid: number;

@@ -11,6 +11,7 @@ export interface MemberSearch {
   zipcode: number;
   city: string;
   state: string;
+  distanceinmiles: number | null;
   postcount: number;
   profile: string;
   datelastpost: Date;

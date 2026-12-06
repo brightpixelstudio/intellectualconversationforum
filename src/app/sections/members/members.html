@@ -117,7 +117,10 @@
                         </td>
                         <td>{{ theMember.username }}</td>
                         <td>
-                          {{ theMember?.city }}, {{ theMember?.state }}. {{ theMember?.zipcode }}
+                          {{ theMember?.city }}, {{ theMember?.state }}. ~{{
+                            theMember?.distanceinmiles || 0
+                          }}
+                          miles away.
                         </td>
                         <td>{{ theMember.postcount }}</td>
                         <td>
@@ -231,7 +234,10 @@
                       </td>
                       <td>{{ theMember.username }}</td>
                       <td>
-                        {{ theMember?.city }}, {{ theMember?.state }}. {{ theMember?.zipcode }}
+                        {{ theMember?.city }}, {{ theMember?.state }}. ~{{
+                          theMember?.distanceinmiles || 0
+                        }}
+                        miles away.
                       </td>
                       <td>{{ theMember.count }}</td>
                       <td>
@@ -345,7 +351,10 @@
                       </td>
                       <td>{{ theMember.username }}</td>
                       <td>
-                        {{ theMember?.city }}, {{ theMember?.state }}. {{ theMember?.zipcode }}
+                        {{ theMember?.city }}, {{ theMember?.state }}. ~{{
+                          theMember?.distanceinmiles || 0
+                        }}
+                        miles away.
                       </td>
                       <td>{{ theMember.count }}</td>
                       <td>
@@ -458,7 +467,10 @@
                       </td>
                       <td>{{ theMember.username }}</td>
                       <td>
-                        {{ theMember?.city }}, {{ theMember?.state }}. {{ theMember?.zipcode }}
+                        {{ theMember?.city }}, {{ theMember?.state }}. ~{{
+                          theMember?.distanceinmiles || 0
+                        }}
+                        miles away.
                       </td>
                       <td>{{ theMember.count }}</td>
                       <td>

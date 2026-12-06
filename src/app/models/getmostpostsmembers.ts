@@ -7,6 +7,7 @@ export interface GetMostPostsMembers {
   zipcode: number;
   city: string;
   state: string;
+  distanceinmiles: number | null;
   profile: string;
   dateadded: Date;
   datelastlogin: Date;
