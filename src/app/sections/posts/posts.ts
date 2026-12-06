@@ -152,7 +152,7 @@ export class Posts implements OnInit {
 
     // Get posts
     this.loadingPosts = true;
-    this.apiServicePost.getPostsMyFeed(this.userguidloggedin, this.selectedSortType).subscribe({
+    this.apiServicePost.getPostsMyFeed(this.selectedSortType, this.userguidloggedin).subscribe({
       next: (data: GetPostsByCategoryUserRating[]) => {
         this.postsList = data;
 
