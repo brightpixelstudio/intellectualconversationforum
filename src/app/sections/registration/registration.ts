@@ -36,6 +36,7 @@ export class Registration implements OnInit {
   profileImagePreview: string | null = null;
   profileImageError = '';
   isFormattingImage = false;
+  isSubmitting = false;
 
   // quill
   modules: any;
@@ -172,11 +173,10 @@ export class Registration implements OnInit {
     }
 
     // Validate the zipcode
+    this.isSubmitting = true;
     this.apiServiceUtility.getVerifyZipcode(this.registerForm.get('zipcode')?.value).subscribe({
       next: (result) => {
         if (result && result.length > 0 && result[0].isValid === 1) {
-          // submit the registration form if the zipcode is valid
-
           // Create multipart form data
           const formData = new FormData();
 
@@ -198,11 +198,13 @@ export class Registration implements OnInit {
               this.registerForm.reset();
               this.removeProfileImage();
               this.showSuccess = true;
+              this.isSubmitting = false;
               this.cdr.detectChanges();
             },
             error: (error: HttpErrorResponse) => {
               this.showSuccess = false;
               this.showError = true;
+              this.isSubmitting = false;
 
               if (error.status === 400) {
                 // Invalid image or invalid form data
@@ -236,6 +238,7 @@ export class Registration implements OnInit {
         } else {
           this.showError = true;
           this.errorMsg = 'Invalid ZIP code. Please enter a valid ZIP code.';
+          this.isSubmitting = false;
           this.cdr.detectChanges();
         }
       },
