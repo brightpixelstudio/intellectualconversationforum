@@ -11,6 +11,7 @@ export interface GetProfileMember {
   zipcode: number;
   city: string;
   state: string;
+  distanceinmiles: number | null;
   count: number;
   profile: string;
   datelastpost: Date | null;

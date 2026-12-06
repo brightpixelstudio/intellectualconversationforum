@@ -33,12 +33,18 @@
                 <strong>Account Status:</strong> {{ getUserProfile?.accountstatus }}<br />
               }
               <strong>Location:</strong> {{ getUserProfile?.city }}, {{ getUserProfile?.state }}.
-              {{ getUserProfile?.zipcode }}<br />
+              @if (canUpdate || isAdmin) {
+                {{ getUserProfile?.zipcode }}.
+              }
+              About {{ getUserProfile?.distanceinmiles || 0 }} miles away.
+              <br />
               <strong>Posts:</strong> {{ getUserProfile?.count }}<br />
               <strong>Joined:</strong>
               {{ getUserProfile?.dateadded | date: 'mediumDate' }},
-              <strong>Last Post:</strong>
-              {{ getUserProfile?.datelastpost | date: 'mediumDate' }},
+              @if (getUserProfile?.datelastpost != null) {
+                <strong>Last Post:</strong>
+                {{ getUserProfile?.datelastpost | date: 'mediumDate' }},
+              }
               <strong>Last Login:</strong>
               {{ getUserProfile?.datelastlogin | date: 'mediumDate' }}
             </div>

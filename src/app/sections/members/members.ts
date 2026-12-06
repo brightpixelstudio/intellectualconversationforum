@@ -40,6 +40,8 @@ export class Members implements OnInit {
   loading = false;
   searchText = '';
   errorMessage = '';
+  showError = false;
+  hasSearched = false;
 
   constructor(
     private apiService: ApiServiceUser,
@@ -50,15 +52,20 @@ export class Members implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.onMemberTypeChange('all');
     this.userguid = this.authService.getUserGuid() ?? '';
+    this.onMemberTypeChange('all');
   }
-
   searchMembers(): void {
     const search = this.searchText.trim();
 
-    if (search.length < 3) return;
+    if (search.length < 3) {
+      this.hasSearched = false;
+      this.memberListGetAllProfile = [];
+      return;
+    }
 
+    this.hasSearched = true;
+    this.showError = false;
     this.loading = true;
     this.errorMessage = '';
 
@@ -66,16 +73,18 @@ export class Members implements OnInit {
       next: (data) => {
         this.memberListGetAllProfile = data;
         this.loading = false;
-        this.cdr.detectChanges();
 
         if (data.length === 0) {
           this.errorMessage = 'No members found.';
         }
+
+        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Member search failed:', err);
         this.errorMessage = 'Unable to search members.';
         this.loading = false;
+        this.showError = true;
         this.cdr.detectChanges();
       },
     });
