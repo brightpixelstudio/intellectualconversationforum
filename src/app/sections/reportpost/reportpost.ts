@@ -70,8 +70,6 @@ export class ReportPost implements OnInit {
       respondeduserguid: '',
     };
 
-    console.log(report);
-
     this.apiServiceReported.submitReported(report).subscribe({
       next: () => {
         this.reportReason = '';

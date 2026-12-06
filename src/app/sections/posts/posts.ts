@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { ApiServiceUser } from '../../services/userservice';
 import { ApiServiceUserSettings } from '../../services/usersettingsservice';
@@ -15,10 +16,11 @@ import { GlobalService } from '../../services/globalservice';
 import { UserType } from './../../enums/usertype';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faBullhorn } from '@fortawesome/free-solid-svg-icons';
+import { SortType } from '../../enums/sorttype';
 
 @Component({
   selector: 'posts',
-  imports: [PostComponent, FontAwesomeModule],
+  imports: [PostComponent, FontAwesomeModule, FormsModule],
   templateUrl: './posts.html',
   styleUrl: './posts.css',
 })
@@ -42,6 +44,9 @@ export class Posts implements OnInit {
   userSettingsCatagoriesMyFeed: getusersettingscatagories[] = [];
   userSettingsUserMyFeed: getusersettingsuser[] = [];
   getUserSettings: any[] = [];
+  SortType = SortType;
+  selectedSortType: SortType = SortType.LatestPosts;
+
   faBullhorn = faBullhorn;
 
   constructor(
@@ -124,6 +129,14 @@ export class Posts implements OnInit {
     this.postsList = [];
   }
 
+  onSortChange(): void {
+    if (this.activeTab == 1) {
+      this.loadPosts();
+    } else {
+      this.loadMyFeedPosts();
+    }
+  }
+
   loadMyFeedPosts() {
     // If no categories or users are selected, show error message and return
     if (
@@ -139,7 +152,7 @@ export class Posts implements OnInit {
 
     // Get posts
     this.loadingPosts = true;
-    this.apiServicePost.getPostsMyFeed(this.userguidloggedin).subscribe({
+    this.apiServicePost.getPostsMyFeed(this.userguidloggedin, this.selectedSortType).subscribe({
       next: (data: GetPostsByCategoryUserRating[]) => {
         this.postsList = data;
 
@@ -171,6 +184,7 @@ export class Posts implements OnInit {
         this.rating,
         this.searchString,
         this.userguidloggedin,
+        this.selectedSortType,
       )
       .subscribe({
         next: (data: GetPostsByCategoryUserRating[]) => {

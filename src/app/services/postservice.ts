@@ -25,6 +25,7 @@ export class ApiServicePost {
     ratingparam: number | null,
     searchString: string | null,
     userloggedinguid: string | null,
+    selectedSortType: number,
   ): Observable<GetPostsByCategoryUserRating[]> {
     const catagoryParam =
       catagoryidparam == null || catagoryidparam == 0 ? '' : `postcatagoryId=${catagoryidparam}`;
@@ -50,6 +51,8 @@ export class ApiServicePost {
     if (userloggedinguid != null && userloggedinguid.trim().length !== 0) {
       params = params.append('userloginguid', userloggedinguid.trim());
     }
+    params = params.append('selectedSortType', selectedSortType);
+
     return this.http.get<GetPostsByCategoryUserRating[]>(
       this.apiUrl + '/getPostsByCategoryUserRating',
       {
@@ -58,11 +61,15 @@ export class ApiServicePost {
     );
   }
 
-  getPostsMyFeed(userGuid: string | null): Observable<GetPostsByCategoryUserRating[]> {
+  getPostsMyFeed(
+    userGuid: string | null,
+    selectedSortType: number,
+  ): Observable<GetPostsByCategoryUserRating[]> {
     let params = new HttpParams();
     if (userGuid != null && userGuid.trim().length !== 0) {
       params = params.append('userGuid', userGuid.trim());
     }
+    params = params.append('sortType', selectedSortType);
 
     return this.http.get<GetPostsByCategoryUserRating[]>(this.apiUrl + '/getPostsMyFeed', {
       params,

@@ -14,6 +14,21 @@
               <div class="col-6">
                 <p>View Posts based on Catagory and User and Rating</p>
               </div>
+              <div class="col-4" style="margin-top: -40px; text-align: right">
+                <p>
+                  Sort By
+                  <select
+                    name="sortby"
+                    id="sortby"
+                    class="editcommentbtn"
+                    [(ngModel)]="selectedSortType"
+                    (ngModelChange)="onSortChange()"
+                  >
+                    <option [ngValue]="SortType.LatestPosts">Latest Posts</option>
+                    <option [ngValue]="SortType.LatestActivity">Latest Activity</option>
+                  </select>
+                </p>
+              </div>
             </div>
             <div class="row">
               <div class="col-12">
