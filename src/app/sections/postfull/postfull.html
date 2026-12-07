@@ -144,6 +144,11 @@
                         {{ theComment.rating }} rating
                       </i>
                     </span>
+                    <span class="text-muted location-text">
+                      <fa-icon [icon]="faMapMarkerAlt"></fa-icon>
+                      {{ theComment.city }}, {{ theComment.state }}.
+                      {{ theComment.distanceinmiles || 0 }} mi away.
+                    </span>
                   </p>
                   <div class="row">
                     <div class="col-12">
