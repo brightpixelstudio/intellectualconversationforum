@@ -83,12 +83,11 @@
                 </div>
                 <div class="row">
                   <div class="col-12">
-                    @if (thePost?.city || thePost?.state) {
-                      <span class="text-muted location-text">
-                        <fa-icon [icon]="faMapMarkerAlt"></fa-icon>
-                        {{ thePost?.city }}, {{ thePost?.state }}, {{ thePost?.zipcode }}
-                      </span>
-                    }
+                    <span class="text-muted location-text">
+                      <fa-icon [icon]="faMapMarkerAlt"></fa-icon>
+                      {{ thePost?.city }}, {{ thePost?.state }}.
+                      {{ thePost?.distanceinmiles || 0 }} mi away.
+                    </span>
                   </div>
                 </div>
               </div>
@@ -138,13 +137,12 @@
                       <ratingsview [post]="thePost!" [comment]="theComment"></ratingsview>
                     }
                     <reportpost [post]="thePost!" [comment]="theComment"></reportpost>
-                    <span class="badge bg-secondary ms-2 me-2"> {{ theComment.type }} </span>
-                    <span class="posttitleinfo"
-                      >{{ theComment.dateadded | date: 'mediumDate' }},
-                      <!-- 
-                      {{ globalService.getTimePassed(theComment.dateadded) }},
-                       -->
-                      {{ theComment.rating }} rating
+                    <span class="badge bg-secondary ms-1 me-1"> {{ theComment.type }} </span>
+                    <span style="color: rgb(88, 88, 88)">
+                      <i>
+                        {{ theComment.dateadded | date: 'mediumDate' }},
+                        {{ theComment.rating }} rating
+                      </i>
                     </span>
                   </p>
                   <div class="row">

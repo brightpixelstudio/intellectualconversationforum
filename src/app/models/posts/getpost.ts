@@ -21,6 +21,7 @@ export interface GetPost {
   city: string;
   state: string;
   zipcode: number;
+  distanceinmiles: number | null;
   commentsclosed: number;
   profileimagekey: string | null;
   profileimageurl: string | null;
