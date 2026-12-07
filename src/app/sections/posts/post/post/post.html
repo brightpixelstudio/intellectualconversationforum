@@ -31,7 +31,7 @@
               @if (post.city || post.state) {
                 <p class="text-muted location-text">
                   <fa-icon [icon]="faMapMarkerAlt"></fa-icon>
-                  {{ post.city }}, {{ post.state }}, {{ post.zipcode }}
+                  {{ post.city }}, {{ post.state }}. {{ post.distanceinmiles || 0 }} mi away.
                 </p>
               }
             </span>

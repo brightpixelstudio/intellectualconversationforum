@@ -22,6 +22,7 @@ export interface GetPostsByCategoryUserRating {
   city: string;
   state: string;
   zipcode: number;
+  distanceinmiles: number | null;
   type: string;
   ispinned: boolean;
   postimages: PostImage[];
