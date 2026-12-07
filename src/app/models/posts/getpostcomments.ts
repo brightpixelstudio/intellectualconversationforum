@@ -18,6 +18,7 @@ export interface GetPostComments {
   city: string;
   state: string;
   zipcode: number;
+  distanceinmiles: number | null;
   type: string;
   commentprofileimagekey: string | null;
   commentprofileimageurl: string | null;

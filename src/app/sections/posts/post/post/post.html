@@ -138,7 +138,8 @@
                     @if (comment.city || comment.state) {
                       <p class="text-muted location-text mt-3">
                         <fa-icon [icon]="faMapMarkerAlt"></fa-icon>
-                        {{ comment.city }}, {{ comment.state }}, {{ comment.zipcode }}
+                        {{ comment.city }}, {{ comment.state }}.
+                        {{ comment.distanceinmiles || 0 }} mi away.
                       </p>
                     }
                   </span>
