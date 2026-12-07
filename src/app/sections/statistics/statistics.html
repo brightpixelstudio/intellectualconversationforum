@@ -157,7 +157,13 @@
                               </a>
                             </td>
                             <td>{{ theStat.username }}</td>
-                            <td>{{ theStat.city }}, {{ theStat.state }}. {{ theStat.zipcode }}</td>
+                            <td nowrap>
+                              <span style="font-size: 14px">
+                                {{ theStat?.city }}, {{ theStat?.state }}.<br />
+                                {{ theStat?.distanceinmiles || 0 }}
+                                mi away.
+                              </span>
+                            </td>
                             <td>{{ theStat.profile }}</td>
                             <td>{{ theStat.dateadded | date: 'shortDate' }}</td>
                             <td>{{ theStat.datelastlogin | date: 'shortDate' }}</td>
