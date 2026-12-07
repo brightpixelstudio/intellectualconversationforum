@@ -135,7 +135,13 @@
                   </a>
                 </td>
                 <td>{{ theStat.username }}</td>
-                <td>{{ theStat.city }}, {{ theStat.state }}. {{ theStat.zipcode }}</td>
+                <td nowrap>
+                  <span style="font-size: 14px">
+                    {{ theStat?.city }}, {{ theStat?.state }}.<br />
+                    {{ theStat?.distanceInMiles || 0 }}
+                    mi away.
+                  </span>
+                </td>
                 <td>{{ theStat.postsInRange }}</td>
                 <td>{{ theStat.commentsInRange }}</td>
                 <td>{{ theStat.totalContributions }}</td>
@@ -217,7 +223,13 @@
                   </a>
                 </td>
                 <td>{{ theStat.username }}</td>
-                <td>{{ theStat.city }}, {{ theStat.state }}. {{ theStat.zipcode }}</td>
+                <td nowrap>
+                  <span style="font-size: 14px">
+                    {{ theStat?.city }}, {{ theStat?.state }}.<br />
+                    {{ theStat?.distanceInMiles || 0 }}
+                    mi away.
+                  </span>
+                </td>
                 <td>{{ theStat.participationType }}</td>
                 <td>{{ theStat.postsInRange }}</td>
                 <td>{{ theStat.commentsInRange }}</td>
@@ -294,7 +306,13 @@
                   </a>
                 </td>
                 <td>{{ theStat.username }}</td>
-                <td>{{ theStat.city }}, {{ theStat.state }}. {{ theStat.zipcode }}</td>
+                <td nowrap>
+                  <span style="font-size: 14px">
+                    {{ theStat?.city }}, {{ theStat?.state }}.<br />
+                    {{ theStat?.distanceInMiles || 0 }}
+                    mi away.
+                  </span>
+                </td>
                 <td>{{ theStat.retentionType }}</td>
                 <td>{{ theStat.lifetimePosts }}</td>
                 <td>{{ theStat.lifetimeComments }}</td>

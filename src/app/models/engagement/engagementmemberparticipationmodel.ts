@@ -27,6 +27,7 @@ export interface MemberParticipationActivity {
   zipcode: number;
   city: string | null;
   state: string | null;
+  distanceInMiles: number | null;
   postsInRange: number;
   commentsInRange: number;
   totalContributions: number;
@@ -45,6 +46,7 @@ export interface MemberParticipationPattern {
   zipcode: number;
   city: string | null;
   state: string | null;
+  distanceInMiles: number | null;
   participationType: string;
   postsInRange: number;
   commentsInRange: number;
@@ -63,6 +65,7 @@ export interface MemberParticipationRetention {
   zipcode: number;
   city: string | null;
   state: string | null;
+  distanceInMiles: number | null;
   dateAdded: string;
   retentionType: string;
   lifetimePosts: number;

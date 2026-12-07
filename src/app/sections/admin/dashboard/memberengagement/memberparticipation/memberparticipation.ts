@@ -45,6 +45,7 @@ export class MemberParticipation implements OnChanges {
     this.apiEngagementService.getEngagementMemberParticipation(request).subscribe({
       next: (response) => {
         this.engagementMemberParticipation = response;
+        console.log(response);
         this.cdr.detectChanges();
       },
       error: (error) => {
