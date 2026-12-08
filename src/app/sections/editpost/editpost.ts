@@ -51,12 +51,16 @@ export class EditPost implements OnInit {
   updatePostForm!: FormGroup;
   showSuccess = false;
   showError = false;
+  isSubmitting = false;
   errorMsg = '';
+
   // Post image management
   removedPostImages: PostImage[] = [];
+
   // Post image management
   selectedImages: SelectedPostImage[] = [];
   postImagesError: string = '';
+
   // quill
   modules: any;
   maxLimit: number = 5000;
@@ -240,6 +244,7 @@ export class EditPost implements OnInit {
     const postData = this.updatePostForm.getRawValue();
 
     // Step 1: Update the post
+    this.isSubmitting = true;
     this.apiServicePost
       .submitUpdatePostForm(this.postguid, postData)
       .pipe(
@@ -272,11 +277,13 @@ export class EditPost implements OnInit {
           this.loadPost();
 
           this.showSuccess = true;
+          this.isSubmitting = false;
           this.cdr.detectChanges();
         },
 
         error: (error: HttpErrorResponse) => {
           this.showError = true;
+          this.isSubmitting = false;
 
           if (error.status === 400) {
             this.errorMsg =

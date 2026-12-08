@@ -104,7 +104,7 @@
 
               <!-- Disable submit button if form rules aren't met -->
               <button type="submit" [disabled]="postForm.invalid" class="btn btn-primary">
-                Create Post!
+                {{ isSubmitting ? 'Creating...' : 'Create Post' }}
               </button>
 
               <a class="btn actionbtn editBtn" title="Return to Posts" [attr.href]="'/posts'">

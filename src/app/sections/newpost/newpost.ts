@@ -32,6 +32,8 @@ export class NewPost implements OnInit {
   postForm!: FormGroup;
   showSuccess = false;
   showError = false;
+  isSubmitting = false;
+
   errorMsg = '';
   postImagesError: string = '';
   // quill
@@ -147,6 +149,7 @@ export class NewPost implements OnInit {
   onSubmit(): void {
     this.showSuccess = false;
     this.showError = false;
+    this.isSubmitting = true;
     this.errorMsg = '';
 
     if (this.postForm.valid) {
@@ -179,11 +182,13 @@ export class NewPost implements OnInit {
           this.postImagesError = '';
 
           this.showSuccess = true;
+          this.isSubmitting = false;
           this.cdr.detectChanges();
         },
 
         error: (error: HttpErrorResponse) => {
           this.showError = true;
+          this.isSubmitting = false;
 
           if (error.status === 400) {
             this.errorMsg =
