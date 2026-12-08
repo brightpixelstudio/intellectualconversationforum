@@ -34,6 +34,10 @@ export class MenuComponent {
     private router: Router,
   ) {}
 
+  viewsparks(): void {
+    this.router.navigate(['/discoversparks']);
+  }
+
   viewideas(): void {
     const userGuid = this.authService.getUserGuid();
 

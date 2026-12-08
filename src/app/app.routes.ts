@@ -17,6 +17,7 @@ import { MemberSettingsPage } from './pages/membersettings/membersettingspage';
 import { AdminPage } from './pages/admin/adminpage';
 import { adminGuard } from './auth-guard-admin';
 import { IdeaPage } from './pages/ideapage/ideapage';
+import { SparksPage } from './pages/discover/sparks/sparks';
 
 export const routes: Routes = [
   // Public routes
@@ -115,6 +116,12 @@ export const routes: Routes = [
     path: 'ideas',
     component: IdeaPage,
     title: 'View Ideas',
+    canActivate: [authGuard],
+  },
+  {
+    path: 'discoversparks',
+    component: SparksPage,
+    title: 'Understanding Sparks',
     canActivate: [authGuard],
   },
 ];
