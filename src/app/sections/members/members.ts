@@ -69,7 +69,7 @@ export class Members implements OnInit {
     this.loading = true;
     this.errorMessage = '';
 
-    this.apiServiceAdmin.searchMembers(search).subscribe({
+    this.apiServiceAdmin.searchMembers(search, false).subscribe({
       next: (data) => {
         this.memberListGetAllProfile = data;
         this.loading = false;

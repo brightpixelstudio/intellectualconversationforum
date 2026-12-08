@@ -35,7 +35,7 @@ export class MemberSearchComponent {
     this.members = [];
     this.selectedUserGuid = '';
 
-    this.apiServiceAdmin.searchMembers(search).subscribe({
+    this.apiServiceAdmin.searchMembers(search, true).subscribe({
       next: (data) => {
         this.members = data;
         this.loading = false;

@@ -16,9 +16,9 @@ export class ApiServiceAdmin {
     return this.http.get<{ isAdmin: boolean }>(this.apiUrl + '/VerifyAdminAccess');
   }
 
-  searchMembers(searchText: string): Observable<MemberSearch[]> {
+  searchMembers(searchText: string, isAdmin: boolean): Observable<MemberSearch[]> {
     return this.http.get<MemberSearch[]>(`${this.apiUrl}/SearchMembers`, {
-      params: { searchText },
+      params: { searchText, isAdmin: isAdmin.toString() },
     });
   }
 
