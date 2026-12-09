@@ -30,12 +30,16 @@ export class ApiServiceStatistics {
     const getSparksTopContributors$ = this.http.get(
       this.apiSparksUrl + `/GetSparksTopContributors`,
     );
+    const getSparksTopByActivityCode$ = this.http.get(
+      this.apiSparksUrl + `/GetSparksTopByActivityCode`,
+    );
     return forkJoin({
       getMostPopularCatagories: getMostPopularCatagories$,
       getMostPostsMembers: getMostPostsMembers$,
       getHighestRatingPosts: getHighestRatingPosts$,
       getMostPopularPostWithComments: getMostPopularPostWithComments$,
       getSparksTopContributors: getSparksTopContributors$,
+      getSparksTopByActivityCode: getSparksTopByActivityCode$,
     });
   }
 }

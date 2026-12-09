@@ -10,6 +10,7 @@ import { DecimalPipe, DatePipe, JsonPipe } from '@angular/common';
 })
 export class Statistics implements OnInit {
   getStatisticsInformation: any = '';
+  sparksByActivity: any[] = [];
 
   constructor(
     @Inject(ApiServiceStatistics) private apiService: ApiServiceStatistics,
@@ -21,12 +22,26 @@ export class Statistics implements OnInit {
   }
 
   private loadStatistics(): void {
-    // get ALL Blog information
     this.apiService.getStatistics().subscribe({
       next: (data) => {
-        // Data maps exactly to the keys defined in forkJoin
         this.getStatisticsInformation = data;
-        console.log(this.getStatisticsInformation.getSparksTopContributors);
+
+        this.sparksByActivity = Object.values(
+          data.getSparksTopByActivityCode.reduce((groups: any, item: any) => {
+            if (!groups[item.sparksActivityId]) {
+              groups[item.sparksActivityId] = {
+                sparksActivityId: item.sparksActivityId,
+                activityName: item.activityName,
+                members: [],
+              };
+            }
+
+            groups[item.sparksActivityId].members.push(item);
+
+            return groups;
+          }, {}),
+        );
+
         this.cdr.detectChanges();
       },
       error: (err) => {
