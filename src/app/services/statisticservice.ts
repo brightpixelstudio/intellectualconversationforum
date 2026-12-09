@@ -10,7 +10,8 @@ import { GetMostPostsMembers } from '../models/getmostpostsmembers';
 })
 export class ApiServiceStatistics {
   private http = inject(HttpClient);
-  private apiUrl = environment.apiUrl + '/statistic'; // Uses the API URL from environment
+  private apiUrl = environment.apiUrl + '/statistic';
+  private apiSparksUrl = environment.apiUrl + '/sparks';
 
   // GET request to fetch data
   getMostPostsMembers(): Observable<GetMostPostsMembers[]> {
@@ -26,11 +27,15 @@ export class ApiServiceStatistics {
     const getMostPopularPostWithComments$ = this.http.get(
       this.apiUrl + `/GetMostPopularPostWithComments`,
     );
+    const getSparksTopContributors$ = this.http.get(
+      this.apiSparksUrl + `/GetSparksTopContributors`,
+    );
     return forkJoin({
       getMostPopularCatagories: getMostPopularCatagories$,
       getMostPostsMembers: getMostPostsMembers$,
       getHighestRatingPosts: getHighestRatingPosts$,
       getMostPopularPostWithComments: getMostPopularPostWithComments$,
+      getSparksTopContributors: getSparksTopContributors$,
     });
   }
 }
