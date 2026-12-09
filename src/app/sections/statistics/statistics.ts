@@ -1,10 +1,10 @@
 import { Component, OnInit, ChangeDetectorRef, Inject } from '@angular/core';
 import { ApiServiceStatistics } from '../../services/statisticservice';
-import { DatePipe, JsonPipe } from '@angular/common';
+import { DecimalPipe, DatePipe, JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'statistics',
-  imports: [DatePipe, JsonPipe],
+  imports: [DecimalPipe, DatePipe, JsonPipe],
   templateUrl: './statistics.html',
   styleUrl: './statistics.css',
 })
@@ -26,6 +26,7 @@ export class Statistics implements OnInit {
       next: (data) => {
         // Data maps exactly to the keys defined in forkJoin
         this.getStatisticsInformation = data;
+        console.log(this.getStatisticsInformation.getSparksTopContributors);
         this.cdr.detectChanges();
       },
       error: (err) => {

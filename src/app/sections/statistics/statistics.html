@@ -369,13 +369,13 @@
                           <th scope="col">Username</th>
                           <th scope="col">Location</th>
                           <th style="width: 500px" scope="col">Profile</th>
-                          <th scope="col">Sparks</th>
+                          <th scope="col" style="text-align: right">Sparks</th>
                         </tr>
                       </thead>
                       <tbody>
                         @for (
                           theStat of getStatisticsInformation.getSparksTopContributors;
-                          track theStat.userid
+                          track theStat.userId
                         ) {
                           <tr>
                             <td>
@@ -390,7 +390,7 @@
                                 "
                               >
                                 <img
-                                  [src]="theStat.profileimageurl || '/images/default-profile.png'"
+                                  [src]="theStat.profileImageUrl || '/images/default-profile.png'"
                                   [alt]="theStat.name + ' profile image'"
                                   class="post-profile-image"
                                   width="40"
@@ -411,12 +411,14 @@
                             <td nowrap>
                               <span style="font-size: 14px">
                                 {{ theStat?.city }}, {{ theStat?.state }}.<br />
-                                {{ theStat?.distanceinmiles || 0 }}
+                                {{ theStat?.distanceInMiles || 0 }}
                                 mi away.
                               </span>
                             </td>
                             <td>{{ theStat.profile }}</td>
-                            <td>{{ theStat.totalsparks }}</td>
+                            <td style="text-align: right">
+                              {{ theStat.totalSparks | number: '1.0' }}
+                            </td>
                           </tr>
                         }
                       </tbody>
