@@ -17,7 +17,7 @@ import { MemberSettingsPage } from './pages/membersettings/membersettingspage';
 import { AdminPage } from './pages/admin/adminpage';
 import { adminGuard } from './auth-guard-admin';
 import { IdeaPage } from './pages/ideapage/ideapage';
-import { SparksPage } from './pages/discover/sparks/sparks';
+import { SparksPage } from './pages/discover/sparks/sparkspage';
 
 export const routes: Routes = [
   // Public routes
