@@ -42,6 +42,10 @@ export class Statistics implements OnInit {
           }, {}),
         );
 
+        console.log(
+          'Statistics data loaded:',
+          this.getStatisticsInformation.getSparksTopContributors,
+        );
         this.cdr.detectChanges();
       },
       error: (err) => {

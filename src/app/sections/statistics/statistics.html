@@ -398,7 +398,7 @@
                                   '/viewprofile?userguid=' +
                                   theStat.guid +
                                   '&userid=' +
-                                  theStat.userid
+                                  theStat.userId
                                 "
                               >
                                 <img
@@ -461,7 +461,7 @@
                         </thead>
 
                         <tbody>
-                          @for (member of activity.members; track member.userId) {
+                          @for (theStat of activity.members; track theStat.userId) {
                             <tr>
                               <td>
                                 <a
@@ -469,14 +469,14 @@
                                   title="View this member's profile"
                                   [attr.href]="
                                     '/viewprofile?userguid=' +
-                                    member.guid +
+                                    theStat.guid +
                                     '&userid=' +
-                                    member.userid
+                                    theStat.userId
                                   "
                                 >
                                   <img
-                                    [src]="member.profileImageUrl || '/images/default-profile.png'"
-                                    [alt]="member.name + ' profile image'"
+                                    [src]="theStat.profileImageUrl || '/images/default-profile.png'"
+                                    [alt]="theStat.name + ' profile image'"
                                     class="post-profile-image"
                                     width="40"
                                     height="40"
@@ -484,22 +484,31 @@
                                 </a>
                               </td>
 
-                              <td nowrap>{{ member.name }}</td>
-                              <td>{{ member.username }}</td>
+                              <td nowrap>
+                                <a
+                                  class="mt-3 me-1"
+                                  title="View Posts"
+                                  [attr.href]="'/posts?userguid=' + theStat.guid"
+                                >
+                                  {{ theStat.name }}
+                                </a>
+                              </td>
+                              <td nowrap>{{ theStat.name }}</td>
+                              <td>{{ theStat.username }}</td>
                               <td nowrap>
                                 <span style="font-size: 14px">
-                                  {{ member?.city }}, {{ member?.state }}.<br />
-                                  {{ member?.distanceInMiles || 0 }}
+                                  {{ theStat?.city }}, {{ theStat?.state }}.<br />
+                                  {{ theStat?.distanceInMiles || 0 }}
                                   mi away.
                                 </span>
                               </td>
 
-                              <td>{{ member.profile }}</td>
+                              <td>{{ theStat.profile }}</td>
                               <td style="text-align: right">
-                                {{ member.totalSparks | number: '1.0' }}
+                                {{ theStat.totalSparks | number: '1.0' }}
                               </td>
                               <td style="text-align: right">
-                                {{ member.activityCount | number: '1.0' }}
+                                {{ theStat.activityCount | number: '1.0' }}
                               </td>
                             </tr>
                           }
