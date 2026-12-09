@@ -39,6 +39,7 @@
               About {{ getUserProfile?.distanceinmiles || 0 }} miles away.
               <br />
               <strong>Posts:</strong> {{ getUserProfile?.count }}<br />
+              <strong>Sparks:</strong> {{ getUserProfile?.totalsparks }}<br />
               <strong>Joined:</strong>
               {{ getUserProfile?.dateadded | date: 'mediumDate' }},
               @if (getUserProfile?.datelastpost != null) {

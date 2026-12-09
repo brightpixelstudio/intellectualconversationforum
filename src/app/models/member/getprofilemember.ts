@@ -13,6 +13,7 @@ export interface GetProfileMember {
   state: string;
   distanceinmiles: number | null;
   count: number;
+  totalsparks: number;
   profile: string;
   datelastpost: Date | null;
   datelastlogin: Date;
