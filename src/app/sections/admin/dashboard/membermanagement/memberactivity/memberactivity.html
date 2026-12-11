@@ -73,19 +73,20 @@
           }
         </a>
       </li>
+      <li class="nav-item" role="presentation">
+        <a
+          class="nav-link"
+          id="member-tab-35"
+          data-bs-toggle="tab"
+          href="#member-tabpanel-35"
+          role="tab"
+          aria-controls="member-tabpanel-35"
+          aria-selected="false"
+        >
+          Sparks
+        </a>
+      </li>
       @if (this.canUpdate) {
-        <li class="nav-item" role="presentation">
-          <a
-            class="nav-link"
-            id="member-tab-35"
-            data-bs-toggle="tab"
-            href="#member-tabpanel-35"
-            role="tab"
-            aria-controls="member-tabpanel-35"
-            aria-selected="false"
-            >Account Status History</a
-          >
-        </li>
         <li class="nav-item" role="presentation">
           <a
             class="nav-link"
@@ -95,7 +96,7 @@
             role="tab"
             aria-controls="member-tabpanel-36"
             aria-selected="false"
-            >Notifications</a
+            >Account Status History</a
           >
         </li>
         <li class="nav-item" role="presentation">
@@ -106,6 +107,18 @@
             href="#member-tabpanel-37"
             role="tab"
             aria-controls="member-tabpanel-37"
+            aria-selected="false"
+            >Notifications</a
+          >
+        </li>
+        <li class="nav-item" role="presentation">
+          <a
+            class="nav-link"
+            id="member-tab-38"
+            data-bs-toggle="tab"
+            href="#member-tabpanel-38"
+            role="tab"
+            aria-controls="member-tabpanel-38"
             aria-selected="false"
             >Reported</a
           >
@@ -130,20 +143,23 @@
           [commentRatings]="memberProfile.getCommentRatingsMember"
         ></membercommentratings>
       </div>
+      <div class="tab-pane" id="member-tabpanel-35" role="tabpanel" aria-labelledby="tab-35">
+        <membersparks [sparks]="memberProfile.getSparksMember"></membersparks>
+      </div>
       @if (this.canUpdate) {
-        <div class="tab-pane" id="member-tabpanel-35" role="tabpanel" aria-labelledby="tab-35">
+        <div class="tab-pane" id="member-tabpanel-36" role="tabpanel" aria-labelledby="tab-36">
           <memberaccountstatushistory
             [accountStatusHistory]="memberProfile.getAccountStatusHistoryMember"
           ></memberaccountstatushistory>
         </div>
-        <div class="tab-pane" id="member-tabpanel-36" role="tabpanel" aria-labelledby="tab-36">
+        <div class="tab-pane" id="member-tabpanel-37" role="tabpanel" aria-labelledby="tab-37">
           <membernotifications
             [notifications]="memberProfile.getNotifications"
             [isAdmin]="isAdmin"
             [canUpdate]="canUpdate"
           ></membernotifications>
         </div>
-        <div class="tab-pane" id="member-tabpanel-37" role="tabpanel" aria-labelledby="tab-37">
+        <div class="tab-pane" id="member-tabpanel-38" role="tabpanel" aria-labelledby="tab-38">
           <memberreported
             [reported]="memberProfile.getReportedMember"
             [isAdmin]="isAdmin"

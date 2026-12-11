@@ -7,6 +7,7 @@ import { MemberAccountStatusHistory } from '../memberactivity/memberaccountstatu
 import { MemberNotifications } from '../memberactivity/membernotifications/membernotifications';
 import { MemberReported } from '../memberactivity/memberreported/memberreported';
 import { MemberStatistics } from '../memberactivity/memberstatistics/memberstatistics';
+import { MemberSparks } from '../memberactivity/membersparks/membersparks';
 import { AuthService } from '../../../../../services/auth';
 
 @Component({
@@ -20,6 +21,7 @@ import { AuthService } from '../../../../../services/auth';
     MemberAccountStatusHistory,
     MemberNotifications,
     MemberReported,
+    MemberSparks,
   ],
   templateUrl: './memberactivity.html',
   styleUrl: './memberactivity.css',
