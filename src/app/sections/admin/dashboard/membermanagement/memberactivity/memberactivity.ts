@@ -12,7 +12,7 @@ import { AuthService } from '../../../../../services/auth';
 import { MemberSparks } from './membersparks/membersparks';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import {
-  faLightbulb,
+  faBolt,
   faFilePen,
   faComment,
   faBookOpen,
@@ -43,7 +43,7 @@ export class MemberActivity implements OnChanges {
   @Input({ required: true }) isAdmin = false;
 
   canUpdate = false;
-  faLightbulb = faLightbulb;
+  faBolt = faBolt;
   faFilePen = faFilePen;
   faComment = faComment;
   faBookOpen = faBookOpen;

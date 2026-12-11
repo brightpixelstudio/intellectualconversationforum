@@ -2,7 +2,7 @@ import { Component, Input, Output, EventEmitter, ChangeDetectorRef } from '@angu
 import { DatePipe, DecimalPipe, JsonPipe } from '@angular/common';
 import { UserType } from './../../../../enums/usertype';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faLightbulb, faThumbtack, faMapMarkerAlt } from '@fortawesome/free-solid-svg-icons';
+import { faBolt, faThumbtack, faMapMarkerAlt } from '@fortawesome/free-solid-svg-icons';
 
 import { ApiServiceUser } from './../../../../services/userservice';
 import { ApiServicePost } from './../../../../services/postservice';
@@ -48,7 +48,7 @@ export class PostComponent {
   UserType = UserType;
 
   faThumbtack = faThumbtack;
-  faLightbulb = faLightbulb;
+  faBolt = faBolt;
   faMapMarkerAlt = faMapMarkerAlt;
   errorMsg = '';
 

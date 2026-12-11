@@ -1,7 +1,7 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { DatePipe, JsonPipe, DecimalPipe } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faLightbulb } from '@fortawesome/free-solid-svg-icons';
+import { faBolt } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'memberprofile',
@@ -14,7 +14,7 @@ export class MemberProfile implements OnChanges {
   @Input({ required: true }) isAdmin: boolean = false;
   @Input({ required: true }) canUpdate = false;
 
-  faLightbulb = faLightbulb;
+  faBolt = faBolt;
 
   constructor() {}
 

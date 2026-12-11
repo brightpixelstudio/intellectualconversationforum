@@ -1,10 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { GetSparksByMember } from '../../../../../../models/sparks/getsparksbymember';
+import { JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'membersparks',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, JsonPipe],
   templateUrl: './membersparks.html',
   styleUrl: './membersparks.css',
 })

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faLightbulb } from '@fortawesome/free-solid-svg-icons';
+import { faBolt } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'sparks',
@@ -11,5 +11,5 @@ import { faLightbulb } from '@fortawesome/free-solid-svg-icons';
   styleUrl: './sparks.css',
 })
 export class Sparks {
-  faLightbulb = faLightbulb;
+  faBolt = faBolt;
 }

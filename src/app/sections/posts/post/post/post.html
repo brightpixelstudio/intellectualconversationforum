@@ -67,8 +67,9 @@
 
             <span class="posttitleinfo">
               {{ post.catagory }}, {{ post.dateadded | date: 'mediumDate' }},
-              {{ post.rating | number: '1.1-1' }} rating,
-              <fa-icon size="sm" [icon]="faLightbulb" />{{ post.totalsparks | number: '1.0' }}
+              {{ post.rating | number: '1.1-1' }} rating, <fa-icon size="sm" [icon]="faBolt" />{{
+                post.totalsparks | number: '1.0'
+              }}
               sparks
             </span>
           </p>
@@ -158,9 +159,7 @@
 
                   <span class="posttitleinfo">
                     {{ comment.dateadded | date: 'mediumDate' }}, {{ comment.rating }} rating,
-                    <fa-icon size="sm" [icon]="faLightbulb" />{{
-                      comment.totalsparks | number: '1.0'
-                    }}
+                    <fa-icon size="sm" [icon]="faBolt" />{{ comment.totalsparks | number: '1.0' }}
                     sparks
                   </span>
                 </p>

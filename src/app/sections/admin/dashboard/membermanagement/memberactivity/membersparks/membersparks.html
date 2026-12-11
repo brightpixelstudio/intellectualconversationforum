@@ -1,6 +1,6 @@
 <div class="table-responsive">
-  <table class="table table-hover align-middle">
-    <thead>
+  <table class="table table-striped table-hover">
+    <thead class="custom-thead">
       <tr>
         <th>Activity</th>
         <th class="text-center">Activity Count</th>
@@ -13,8 +13,7 @@
         <tr>
           <td>{{ item.activityName }}</td>
           <td class="text-center">{{ item.activityCount | number }}</td>
-          <td class="text-end fw-bold">
-            <i class="fa-solid fa-bolt text-warning me-1"></i>
+          <td class="text-end">
             {{ item.totalSparks | number }}
           </td>
         </tr>
@@ -33,7 +32,6 @@
             {{ getTotalActivityCount() | number }}
           </td>
           <td class="text-end">
-            <i class="fa-solid fa-bolt text-warning me-1"></i>
             {{ getTotalSparks() | number }}
           </td>
         </tr>

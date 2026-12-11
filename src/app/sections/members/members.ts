@@ -16,7 +16,7 @@ import {
   faPencil,
   faMagnifyingGlassChart,
   faUser,
-  faLightbulb,
+  faBolt,
 } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
@@ -36,7 +36,7 @@ export class Members implements OnInit {
   faTrash = faTrash;
   faPencil = faPencil;
   faUser = faUser;
-  faLightbulb = faLightbulb;
+  faBolt = faBolt;
   faMagnifyingGlassChart = faMagnifyingGlassChart;
   loading = false;
   searchText = '';

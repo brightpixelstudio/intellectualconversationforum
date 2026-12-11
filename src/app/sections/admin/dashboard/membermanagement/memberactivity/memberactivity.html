@@ -85,7 +85,7 @@
           aria-controls="member-tabpanel-35"
           aria-selected="false"
         >
-          <fa-icon size="sm" [icon]="faLightbulb" /> Sparks
+          <fa-icon size="sm" [icon]="faBolt" /> Sparks
         </a>
       </li>
       @if (this.canUpdate) {
@@ -146,7 +146,7 @@
         ></membercommentratings>
       </div>
       <div class="tab-pane" id="member-tabpanel-35" role="tabpanel" aria-labelledby="tab-35">
-        <membersparks [sparks]="memberProfile.getSparksMember"></membersparks>
+        <membersparks [sparks]="memberProfile.getSparksByMember"></membersparks>
       </div>
       @if (this.canUpdate) {
         <div class="tab-pane" id="member-tabpanel-36" role="tabpanel" aria-labelledby="tab-36">

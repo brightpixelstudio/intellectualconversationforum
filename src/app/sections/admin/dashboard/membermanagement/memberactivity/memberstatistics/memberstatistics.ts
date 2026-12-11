@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { GetUserStatistics } from '../../../../../../models/statistics/getuserstatistics';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faLightbulb, faFilePen, faComment } from '@fortawesome/free-solid-svg-icons';
+import { faBolt, faFilePen, faComment } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'memberstatistics',
@@ -13,7 +13,7 @@ import { faLightbulb, faFilePen, faComment } from '@fortawesome/free-solid-svg-i
 export class MemberStatistics {
   @Input({ required: true }) statistics?: GetUserStatistics;
 
-  faLightbulb = faLightbulb;
+  faBolt = faBolt;
   faFilePen = faFilePen;
   faComment = faComment;
 }
