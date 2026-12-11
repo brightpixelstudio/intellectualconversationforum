@@ -18,6 +18,9 @@ import { AdminPage } from './pages/admin/adminpage';
 import { adminGuard } from './auth-guard-admin';
 import { IdeaPage } from './pages/ideapage/ideapage';
 import { SparksPage } from './pages/discover/sparks/sparkspage';
+import { GuidelinesPage } from './pages/discover/guidelines/guidelinespage';
+import { FaqPage } from './pages/discover/faq/faqpage';
+import { AboutPage } from './pages/discover/about/aboutpage';
 
 export const routes: Routes = [
   // Public routes
@@ -119,9 +122,27 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
-    path: 'discoversparks',
+    path: 'discovery/sparks',
     component: SparksPage,
     title: 'Understanding Sparks',
+    canActivate: [authGuard],
+  },
+  {
+    path: 'discovery/about',
+    component: AboutPage,
+    title: 'About Intellectual Conversation',
+    canActivate: [authGuard],
+  },
+  {
+    path: 'discovery/guidelines',
+    component: GuidelinesPage,
+    title: 'Guidelines for Intellectual Conversation',
+    canActivate: [authGuard],
+  },
+  {
+    path: 'discovery/faq',
+    component: FaqPage,
+    title: 'Frequently Asked Questions',
     canActivate: [authGuard],
   },
 ];

@@ -35,7 +35,17 @@ export class MenuComponent {
   ) {}
 
   viewsparks(): void {
-    this.router.navigate(['/discoversparks']);
+    this.router.navigate(['/discovery/sparks']);
+  }
+
+  viewguidelines(): void {
+    this.router.navigate(['/discovery/guidelines']);
+  }
+  viewabout(): void {
+    this.router.navigate(['/discovery/about']);
+  }
+  viewfaq(): void {
+    this.router.navigate(['/discovery/faq']);
   }
 
   viewideas(): void {
