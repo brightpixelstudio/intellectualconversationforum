@@ -7,8 +7,19 @@ import { MemberAccountStatusHistory } from '../memberactivity/memberaccountstatu
 import { MemberNotifications } from '../memberactivity/membernotifications/membernotifications';
 import { MemberReported } from '../memberactivity/memberreported/memberreported';
 import { MemberStatistics } from '../memberactivity/memberstatistics/memberstatistics';
-import { MemberSparks } from '../memberactivity/membersparks/membersparks';
+// import { MemberSparks } from '../memberactivity/membersparks/membersparks';
 import { AuthService } from '../../../../../services/auth';
+import { MemberSparks } from './membersparks/membersparks';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import {
+  faLightbulb,
+  faFilePen,
+  faComment,
+  faBookOpen,
+  faChartLine,
+  faBell,
+  faFlag,
+} from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'memberactivity',
@@ -22,6 +33,7 @@ import { AuthService } from '../../../../../services/auth';
     MemberNotifications,
     MemberReported,
     MemberSparks,
+    FontAwesomeModule,
   ],
   templateUrl: './memberactivity.html',
   styleUrl: './memberactivity.css',
@@ -31,7 +43,13 @@ export class MemberActivity implements OnChanges {
   @Input({ required: true }) isAdmin = false;
 
   canUpdate = false;
-
+  faLightbulb = faLightbulb;
+  faFilePen = faFilePen;
+  faComment = faComment;
+  faBookOpen = faBookOpen;
+  faChartLine = faChartLine;
+  faBell = faBell;
+  faFlag = faFlag;
   constructor(private authService: AuthService) {}
 
   ngOnChanges(changes: SimpleChanges): void {

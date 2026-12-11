@@ -3,16 +3,14 @@
     <div class="card">
       <div class="card-header">Total Posts, Comments</div>
       <div class="card-body text-left">
-        Total Posts: <strong>{{ statistics?.totalPosts }}</strong>
+        <fa-icon size="sm" [icon]="faFilePen" /> Total Posts:
+        <strong>{{ statistics?.totalPosts }}</strong>
         <hr />
-        Total Comments: <strong>{{ statistics?.totalComments }}</strong>
+        <fa-icon size="sm" [icon]="faComment" /> Total Comments:
+        <strong>{{ statistics?.totalComments }}</strong>
         <hr />
-        Total Sparks:
-        <strong
-          ><fa-icon size="sm" [icon]="faLightbulb" />{{
-            statistics?.totalSparks | number: '1.0'
-          }}</strong
-        >
+        <fa-icon size="sm" [icon]="faLightbulb" /> Total Sparks:
+        <strong>{{ statistics?.totalSparks | number: '1.0' }}</strong>
       </div>
     </div>
   </div>

@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { GetSparksByMember } from '../../../../../../models/sparks/GetSparksByMember';
 import { DecimalPipe } from '@angular/common';
+import { GetSparksByMember } from '../../../../../../models/sparks/getsparksbymember';
 
 @Component({
   selector: 'membersparks',
