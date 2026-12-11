@@ -1,11 +1,10 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth';
 import { ApiServiceUser } from '../../services/userservice';
 import { ApiServiceStatistics } from '../../services/statisticservice';
 import { ApiServiceAdmin } from '../../services/adminservice';
-// import { GetAllProfileMembers } from '../../models/getallprofilemembers';
 import { MemberSearch } from '../../models/admin/membersearch';
 import { GetNewestMembers } from '../../models/getnewestmembers';
 import { GetMostPostsMembers } from '../../models/getmostpostsmembers';
@@ -17,11 +16,12 @@ import {
   faPencil,
   faMagnifyingGlassChart,
   faUser,
+  faLightbulb,
 } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'members',
-  imports: [DatePipe, FontAwesomeModule, FormsModule],
+  imports: [DatePipe, FontAwesomeModule, FormsModule, DecimalPipe],
   templateUrl: './members.html',
   styleUrl: './members.css',
 })
@@ -36,6 +36,7 @@ export class Members implements OnInit {
   faTrash = faTrash;
   faPencil = faPencil;
   faUser = faUser;
+  faLightbulb = faLightbulb;
   faMagnifyingGlassChart = faMagnifyingGlassChart;
   loading = false;
   searchText = '';

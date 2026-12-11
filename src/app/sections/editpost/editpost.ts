@@ -1,6 +1,6 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { AuthService } from '../../services/auth';
-import { DatePipe, JsonPipe } from '@angular/common';
+import { DatePipe, JsonPipe, DecimalPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { from } from 'rxjs';
 import { concatMap, toArray } from 'rxjs/operators';
@@ -22,7 +22,6 @@ import { GetPost } from '../../models/posts/getpost';
 import { GlobalService } from '../../services/globalservice';
 import { QuillModule } from 'ngx-quill';
 import { RatingComponent } from './../rating/rating';
-import { DecimalPipe } from '@angular/common';
 import { PostImagesComponent } from './../postimages/postimages/postimages';
 import { PostImage } from '../../models/posts/postimage';
 import { SelectedPostImage } from '../../models/posts/seletedpostimage';

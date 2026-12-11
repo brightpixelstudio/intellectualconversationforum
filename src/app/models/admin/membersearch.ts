@@ -12,6 +12,7 @@ export interface MemberSearch {
   city: string;
   state: string;
   distanceinmiles: number | null;
+  totalsparks: number | null;
   postcount: number;
   profile: string;
   datelastpost: Date;

@@ -7,4 +7,5 @@ export interface GetUserStatistics {
   totalCommentsRated: number;
   totalPosts: number;
   totalComments: number;
+  totalSparks: number;
 }

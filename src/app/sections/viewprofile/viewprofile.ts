@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { DatePipe, JsonPipe, DecimalPipe } from '@angular/common';
 import { ApiServiceUser } from '../../services/userservice';
 import { ActivatedRoute, RouterLink, RouterModule, Router } from '@angular/router';
 import { AuthService } from '../../services/auth';
@@ -8,7 +8,15 @@ import { MemberProfile } from '../admin/dashboard/membermanagement/memberprofile
 
 @Component({
   selector: 'viewprofile',
-  imports: [MemberActivity, MemberProfile, DatePipe],
+  imports: [
+    MemberActivity,
+    MemberProfile,
+    DatePipe,
+    DecimalPipe,
+    JsonPipe,
+    RouterLink,
+    RouterModule,
+  ],
   templateUrl: './viewprofile.html',
   styleUrl: './viewprofile.css',
 })

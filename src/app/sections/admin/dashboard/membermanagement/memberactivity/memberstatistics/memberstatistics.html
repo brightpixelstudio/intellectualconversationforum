@@ -6,6 +6,13 @@
         Total Posts: <strong>{{ statistics?.totalPosts }}</strong>
         <hr />
         Total Comments: <strong>{{ statistics?.totalComments }}</strong>
+        <hr />
+        Total Sparks:
+        <strong
+          ><fa-icon size="sm" [icon]="faLightbulb" />{{
+            statistics?.totalSparks | number: '1.0'
+          }}</strong
+        >
       </div>
     </div>
   </div>
