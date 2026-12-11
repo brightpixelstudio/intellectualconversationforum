@@ -67,9 +67,12 @@
 
             <span class="posttitleinfo">
               {{ post.catagory }}, {{ post.dateadded | date: 'mediumDate' }},
-              {{ post.rating | number: '1.1-1' }} rating, <fa-icon size="sm" [icon]="faBolt" />{{
-                post.totalsparks | number: '1.0'
-              }}
+              {{ post.rating | number: '1.1-1' }} rating,
+              <fa-icon
+                size="sm"
+                [icon]="faBolt"
+                [style.color]="globalService.getSparksColor(post.totalsparks ?? 0)"
+              />{{ post.totalsparks | number: '1.0' }}
               sparks
             </span>
           </p>

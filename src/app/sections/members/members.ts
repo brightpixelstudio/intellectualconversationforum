@@ -18,6 +18,7 @@ import {
   faUser,
   faBolt,
 } from '@fortawesome/free-solid-svg-icons';
+import { GlobalService } from '../../services/globalservice';
 
 @Component({
   selector: 'members',
@@ -50,6 +51,7 @@ export class Members implements OnInit {
     private apiServiceAdmin: ApiServiceAdmin,
     public authService: AuthService,
     private cdr: ChangeDetectorRef,
+    private globalService: GlobalService,
   ) {}
 
   ngOnInit(): void {

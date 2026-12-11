@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { DatePipe, JsonPipe, DecimalPipe } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faBolt } from '@fortawesome/free-solid-svg-icons';
+import { GlobalService } from '../../../../../services/globalservice';
 
 @Component({
   selector: 'memberprofile',
@@ -16,7 +17,7 @@ export class MemberProfile implements OnChanges {
 
   faBolt = faBolt;
 
-  constructor() {}
+  constructor(public globalService: GlobalService) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['getUserProfile'] && this.getUserProfile) {

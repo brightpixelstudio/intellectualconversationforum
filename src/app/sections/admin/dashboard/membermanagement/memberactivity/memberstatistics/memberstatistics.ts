@@ -3,6 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { GetUserStatistics } from '../../../../../../models/statistics/getuserstatistics';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faBolt, faFilePen, faComment } from '@fortawesome/free-solid-svg-icons';
+import { GlobalService } from '../../../../../../services/globalservice';
 
 @Component({
   selector: 'memberstatistics',
@@ -12,6 +13,8 @@ import { faBolt, faFilePen, faComment } from '@fortawesome/free-solid-svg-icons'
 })
 export class MemberStatistics {
   @Input({ required: true }) statistics?: GetUserStatistics;
+
+  constructor(public globalService: GlobalService) {}
 
   faBolt = faBolt;
   faFilePen = faFilePen;

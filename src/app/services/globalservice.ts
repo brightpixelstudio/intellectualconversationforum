@@ -10,6 +10,16 @@ export class GlobalService {
   private maxPostImages = 3;
   private maxPostFileMaxLength = 1024 * 1024;
 
+  getSparksColor(totalSparks: number): string {
+    if (totalSparks >= 250000) return '#E87924';
+    if (totalSparks >= 100000) return '#E5A000';
+    if (totalSparks >= 50000) return '#A855F7';
+    if (totalSparks >= 25000) return '#3B82F6';
+    if (totalSparks >= 10000) return '#22A06B';
+
+    return '#9CA3AF';
+  }
+
   formatDate(date: Date): string {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');

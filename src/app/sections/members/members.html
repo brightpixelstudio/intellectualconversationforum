@@ -126,14 +126,17 @@
                         </td>
                         <td>{{ theMember.postcount }}</td>
                         <td nowrap>
-                          <fa-icon size="sm" [icon]="faBolt" />{{
-                            theMember.totalsparks | number: '1.0'
-                          }}<br />
+                          <fa-icon
+                            size="sm"
+                            [icon]="faBolt"
+                            [style.color]="
+                              globalService.getSparksColor(theMember?.totalsparks ?? 0)
+                            "
+                          />{{ theMember.totalsparks | number: '1.0' }}<br />
                         </td>
                         <td>
                           {{ theMember.profile }}
                         </td>
-                        <td>{{ theMember.datelastlogin | date: 'shortDate' }}</td>
                         <td>{{ theMember.datelastlogin | date: 'shortDate' }}</td>
                         <td>{{ theMember.dateadded | date: 'shortDate' }}</td>
                         <td class="text-nowrap">
